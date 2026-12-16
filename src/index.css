@@ -26,6 +26,12 @@
   --color-inverse-on-surface: #f7f4ee;
   --color-outline: #8d92a3;
   --color-outline-variant: #d6d0c1;
+  /* Faltaban (15/12): sin ellos, el borde de las tarjetas salía azul oscuro y el botón
+     «Seleccionar Plan» se quedaba sin texto al pasar el mouse. Los "primary-fixed" son textos sobre el azul. */
+  --color-surface-variant: #e4ddcd;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #e8ecf4;
+  --color-primary-fixed-dim: #c3cad8;
 
   --spacing-margin-desktop: 64px;
   --spacing-margin-mobile: 20px;
