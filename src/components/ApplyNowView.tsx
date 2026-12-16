@@ -75,7 +75,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-[10px] font-bold uppercase tracking-[0.2em] mb-4"
+            className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-xs font-bold uppercase tracking-[0.2em] mb-4"
           >
             Admisión Exclusiva
           </motion.span>
@@ -111,7 +111,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                   {/* Left panel - quick links */}
                   <div className="md:col-span-5 bg-primary text-white p-8 md:p-12 flex flex-col justify-between">
                     <div>
-                      <span className="font-sans text-[10px] uppercase tracking-widest text-secondary font-bold mb-4 block">
+                      <span className="font-sans text-xs uppercase tracking-widest text-secondary font-bold mb-4 block">
                         Instrucciones
                       </span>
                       <h3 className="font-display text-2xl font-bold mb-6 text-white leading-tight">
@@ -121,7 +121,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                       <div className="space-y-6 text-sm font-serif">
                         <div className="flex gap-3">
                           <div className="w-5 h-5 bg-secondary/20 rounded-full flex items-center justify-center text-secondary shrink-0 mt-0.5">
-                            <span className="text-[11px] font-sans font-bold">1</span>
+                            <span className="text-xs font-sans font-bold">1</span>
                           </div>
                           <p className="text-primary-fixed-dim">
                             Completa los detalles de tu voz, metas y experiencia vocal.
@@ -129,7 +129,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                         </div>
                         <div className="flex gap-3">
                           <div className="w-5 h-5 bg-secondary/20 rounded-full flex items-center justify-center text-secondary shrink-0 mt-0.5">
-                            <span className="text-[11px] font-sans font-bold">2</span>
+                            <span className="text-xs font-sans font-bold">2</span>
                           </div>
                           <p className="text-primary-fixed-dim">
                             Mireille revisará personalmente tu perfil técnico.
@@ -137,7 +137,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                         </div>
                         <div className="flex gap-3">
                           <div className="w-5 h-5 bg-secondary/20 rounded-full flex items-center justify-center text-secondary shrink-0 mt-0.5">
-                            <span className="text-[11px] font-sans font-bold">3</span>
+                            <span className="text-xs font-sans font-bold">3</span>
                           </div>
                           <p className="text-primary-fixed-dim">
                             Te contactaremos en 24h para programar tu sesión gratuita de 15 min.
@@ -161,7 +161,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
 
                       {/* Name input */}
                       <div className="flex flex-col gap-1.5 items-start">
-                        <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                        <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                           Nombre Completo *
                         </label>
                         <input
@@ -174,7 +174,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                           placeholder="Tu nombre"
                         />
                         {errors.nombre && (
-                          <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                          <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                             <AlertCircle size={10} /> {errors.nombre}
                           </span>
                         )}
@@ -183,7 +183,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                       {/* Email and WhatsApp in Row */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5 items-start">
-                          <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                          <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                             Correo Electrónico *
                           </label>
                           <input
@@ -196,14 +196,14 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                             placeholder="tu@correo.com"
                           />
                           {errors.email && (
-                            <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                            <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                               <AlertCircle size={10} /> {errors.email}
                             </span>
                           )}
                         </div>
 
                         <div className="flex flex-col gap-1.5 items-start">
-                          <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                          <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                             WhatsApp *
                           </label>
                           <input
@@ -216,7 +216,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                             placeholder="+503 7000 0000"
                           />
                           {errors.whatsapp && (
-                            <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                            <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                               <AlertCircle size={10} /> {errors.whatsapp}
                             </span>
                           )}
@@ -226,7 +226,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                       {/* Qualification: reto vocal + modalidad */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5 items-start">
-                          <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                          <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                             Tu reto vocal principal
                           </label>
                           <select
@@ -242,7 +242,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                         </div>
 
                         <div className="flex flex-col gap-1.5 items-start">
-                          <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                          <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                             Modalidad de entrenamiento
                           </label>
                           <div className="w-full bg-surface border border-outline-variant rounded-xl px-4 py-3 font-serif text-sm text-on-surface-variant">
@@ -253,7 +253,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
 
                       {/* Selected plan selection override */}
                       <div className="flex flex-col gap-1.5 items-start">
-                        <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                        <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                           Programa de Interés
                         </label>
                         <select
@@ -269,7 +269,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                       {/* Qualification: inversión + compromiso de práctica */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5 items-start">
-                          <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                          <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                             Disposición de inversión
                           </label>
                           <p className="font-serif text-xs text-on-surface-variant -mt-0.5 mb-0.5">
@@ -289,7 +289,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                         </div>
 
                         <div className="flex flex-col gap-1.5 items-start">
-                          <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                          <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                             Compromiso de práctica
                           </label>
                           <p className="font-serif text-xs text-on-surface-variant -mt-0.5 mb-0.5">
@@ -308,7 +308,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
 
                       {/* Goals input */}
                       <div className="flex flex-col gap-1.5 items-start">
-                        <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                        <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                           ¿Cuál es tu principal meta con tu voz? *
                         </label>
                         <textarea
@@ -321,7 +321,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                           placeholder="Ej: Quiero ampliar mi rango vocal, cantar sin fatiga y tener mayor proyección."
                         />
                         {errors.meta && (
-                          <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                          <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                             <AlertCircle size={10} /> {errors.meta}
                           </span>
                         )}
@@ -341,7 +341,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                           </span>
                         </label>
                         {errors.aceptaPuntualidad && (
-                          <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                          <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                             <AlertCircle size={10} /> {errors.aceptaPuntualidad}
                           </span>
                         )}
@@ -374,7 +374,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                   </p>
 
                   <div className="w-full bg-surface-container-low border border-surface-variant rounded-xl p-6 mb-10 text-left">
-                    <h5 className="font-sans text-[10px] uppercase tracking-widest font-bold text-secondary mb-3">
+                    <h5 className="font-sans text-xs uppercase tracking-widest font-bold text-secondary mb-3">
                       Resumen de Admisión:
                     </h5>
                     <div className="grid grid-cols-2 gap-y-2 text-sm font-serif">
@@ -392,7 +392,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                   <div className="w-full bg-surface-container-low border border-surface-variant rounded-xl p-6 mb-10 text-left">
                     <div className="flex items-center gap-2 mb-3">
                       <Calendar size={16} className="text-secondary" />
-                      <h5 className="font-sans text-[10px] uppercase tracking-widest font-bold text-secondary">
+                      <h5 className="font-sans text-xs uppercase tracking-widest font-bold text-secondary">
                         Agenda tu Sesión Calificatoria
                       </h5>
                     </div>
@@ -413,7 +413,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                   <div className="w-full bg-surface-container-low border border-surface-variant rounded-xl p-6 mb-10 text-left">
                     <div className="flex items-center gap-2 mb-3">
                       <Calendar size={16} className="text-secondary" />
-                      <h5 className="font-sans text-[10px] uppercase tracking-widest font-bold text-secondary">
+                      <h5 className="font-sans text-xs uppercase tracking-widest font-bold text-secondary">
                         Taller Grupal Gratuito
                       </h5>
                     </div>
@@ -461,7 +461,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
               <Instagram size={18} />
             </div>
             <div className="text-left">
-              <span className="font-sans text-[10px] uppercase tracking-widest font-bold text-on-surface-variant block mb-1">
+              <span className="font-sans text-xs uppercase tracking-widest font-bold text-on-surface-variant block mb-1">
                 Instagram
               </span>
               <a
@@ -480,7 +480,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
               <Link2 size={18} />
             </div>
             <div className="text-left">
-              <span className="font-sans text-[10px] uppercase tracking-widest font-bold text-on-surface-variant block mb-1">
+              <span className="font-sans text-xs uppercase tracking-widest font-bold text-on-surface-variant block mb-1">
                 Linktree
               </span>
               <a
@@ -499,7 +499,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
               <Mail size={18} />
             </div>
             <div className="text-left">
-              <span className="font-sans text-[10px] uppercase tracking-widest font-bold text-on-surface-variant block mb-1">
+              <span className="font-sans text-xs uppercase tracking-widest font-bold text-on-surface-variant block mb-1">
                 Email directo
               </span>
               <a

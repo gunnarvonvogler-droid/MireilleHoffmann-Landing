@@ -61,7 +61,7 @@ export default function ContactView() {
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-[10px] font-bold uppercase tracking-[0.2em] mb-4"
+            className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-xs font-bold uppercase tracking-[0.2em] mb-4"
           >
             Contacto Directo
           </motion.span>
@@ -145,7 +145,7 @@ export default function ContactView() {
                     </h3>
                     
                     <div className="flex flex-col gap-1.5">
-                      <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                      <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                         Nombre Completo *
                       </label>
                       <input
@@ -158,14 +158,14 @@ export default function ContactView() {
                         placeholder="Tu nombre"
                       />
                       {errors.nombre && (
-                        <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                        <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                           <AlertCircle size={10} /> {errors.nombre}
                         </span>
                       )}
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                      <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                         Correo Electrónico *
                       </label>
                       <input
@@ -178,14 +178,14 @@ export default function ContactView() {
                         placeholder="tu@correo.com"
                       />
                       {errors.email && (
-                        <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                        <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                           <AlertCircle size={10} /> {errors.email}
                         </span>
                       )}
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+                      <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                         Mensaje *
                       </label>
                       <textarea
@@ -198,7 +198,7 @@ export default function ContactView() {
                         placeholder="Escribe tu mensaje o dudas técnicas..."
                       />
                       {errors.mensaje && (
-                        <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                        <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                           <AlertCircle size={10} /> {errors.mensaje}
                         </span>
                       )}

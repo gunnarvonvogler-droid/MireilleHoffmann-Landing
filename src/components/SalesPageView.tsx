@@ -87,7 +87,7 @@ function BotonCompra({ label = 'Empezar mis 21 días — $37', claro = false }: 
       <p className={`font-serif text-xs flex items-center gap-1.5 ${claro ? 'text-white/70' : 'text-on-surface-variant'}`}>
         <ShieldCheck size={13} /> Pago seguro con Hotmart · 7 días de garantía
       </p>
-      <p className={`font-serif text-[11px] text-center -mt-1.5 ${claro ? 'text-white/60' : 'text-on-surface-variant/80'}`}>
+      <p className={`font-serif text-xs text-center -mt-1.5 ${claro ? 'text-white/60' : 'text-on-surface-variant'}`}>
         US$37 · en la caja lo ves en tu moneda; en México se suma el IVA
       </p>
     </div>
@@ -109,7 +109,7 @@ export function PrecioPromo({ claro = false, grande = false }: { claro?: boolean
     <span className="flex items-baseline gap-3 flex-wrap">
       <span className={`font-sans text-xs font-bold uppercase tracking-widest ${claro ? 'text-white/85' : 'text-on-surface-variant'}`}>Pagás solo</span>
       <span className={`font-display font-bold leading-none ${grande ? 'text-6xl md:text-7xl' : 'text-5xl'} ${claro ? 'text-white' : 'text-primary'}`}>US$37</span>
-      <span className={`font-display text-2xl md:text-3xl font-semibold line-through decoration-2 ${claro ? 'text-white/70' : 'text-on-surface-variant/70'}`}>US$92</span>
+      <span className={`font-display text-2xl md:text-3xl font-semibold line-through decoration-2 ${claro ? 'text-white/70' : 'text-on-surface-variant'}`}>US$92</span>
     </span>
   );
 }
@@ -122,7 +122,7 @@ function PromoNavidad() {
       className="md:col-span-12 rounded-2xl bg-secondary text-white px-6 py-5 sm:px-8 sm:py-7 text-left shadow-xl md:flex md:items-center md:gap-10"
     >
       <div className="md:shrink-0">
-        <p className="font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-white/85 flex items-center gap-2 mb-3">
+        <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-white/85 flex items-center gap-2 mb-3">
           <Gift size={16} /> Promo de Navidad · solo hasta el 25 de diciembre
         </p>
         <div className="mb-3 md:mb-0"><PrecioPromo claro /></div>
@@ -138,7 +138,7 @@ function PromoNavidad() {
 function RecordatorioPromo({ claro = false }: { claro?: boolean }) {
   if (!promoNavidadActiva()) return null;
   return (
-    <p className={`font-sans text-[11px] font-bold uppercase tracking-widest text-center flex items-center gap-1.5 ${claro ? 'text-white' : 'text-secondary'}`}>
+    <p className={`font-sans text-xs font-bold uppercase tracking-widest text-center flex items-center gap-1.5 ${claro ? 'text-white' : 'text-secondary'}`}>
       <Gift size={13} /> + 1 h conmigo de regalo si entrás antes del 25/12
     </p>
   );
@@ -156,13 +156,13 @@ export default function SalesPageView() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
           {promoNavidadActiva() && <PromoNavidad />}
           <div className="md:col-span-7 text-center md:text-left">
-            <motion.span
+            <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-[10px] font-bold uppercase tracking-[0.2em] mb-6"
+              className="inline-block font-serif italic text-lg text-secondary mb-4"
             >
-              Programa de 21 días · Para cantantes
-            </motion.span>
+              Programa de 21 días para cantantes
+            </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -202,7 +202,7 @@ export default function SalesPageView() {
 
       {/* Bloque 1 — El dolor, en sus palabras */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-low">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-xl mx-auto">
           <p className="font-serif text-lg text-on-surface-variant mb-6">
             Estas son las cinco cosas que más me preguntan mis alumnos, textual:
           </p>
@@ -228,7 +228,7 @@ export default function SalesPageView() {
 
       {/* Bloque 3 — Lo que lo hace distinto de un curso grabado */}
       <section className="py-16 md:py-24 px-6 bg-primary text-white">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-xl mx-auto">
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-6 text-white">Lo que lo hace distinto de un curso grabado</h2>
           <div className="space-y-5 font-serif text-lg leading-relaxed text-white/85">
             <p>Esta es la parte que ningún PDF puede darte, y es la razón por la que esto no es solo un PDF.</p>
@@ -248,7 +248,7 @@ export default function SalesPageView() {
       {/* Bloque 2 — Qué es esto */}
       <section className="py-16 md:py-24 px-6">
         <div className="max-w-4xl mx-auto">
-          <div className="max-w-2xl mx-auto text-center mb-12">
+          <div className="max-w-xl mx-auto text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-5">Qué es esto</h2>
             <p className="font-serif text-lg text-on-surface-variant leading-relaxed">
               <strong className="text-primary">Tu agudo en 21 días</strong> es un programa de tres semanas, no una colección de tips. Tiene un orden, y el orden es lo que lo hace funcionar. Es el mismo que uso con cada alumno que entra a mi estudio:
@@ -257,12 +257,12 @@ export default function SalesPageView() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
             {SEMANAS.map((s) => (
               <div key={s.nombre} className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 vocal-shadow">
-                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-secondary mb-3">{s.nombre}</p>
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-3">{s.nombre}</p>
                 <p className="font-serif text-base text-on-surface-variant leading-relaxed">{s.texto}</p>
               </div>
             ))}
           </div>
-          <div className="max-w-2xl mx-auto space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
+          <div className="max-w-xl mx-auto space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
             <p>
               Veintiún días. Diez minutos por día. El programa son 32 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
             </p>
@@ -276,7 +276,7 @@ export default function SalesPageView() {
 
       {/* Bloque 4 — Qué te llevás */}
       <section className="py-16 md:py-24 px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-2xl mx-auto">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-10 text-center">Qué te llevás</h2>
           <ul className="space-y-4 mb-12">
             {promoNavidadActiva() && (
@@ -303,17 +303,17 @@ export default function SalesPageView() {
 
           {promoNavidadActiva() && (
             <div className="mb-12 rounded-2xl border-2 border-secondary bg-surface-container-lowest p-6 md:p-8">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-secondary mb-5 flex items-center gap-2">
+              <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-5 flex items-center gap-2">
                 <Gift size={14} /> Lo que te llevás con la promo de Navidad
               </p>
               <div className="space-y-2 font-serif text-base text-on-surface-variant">
                 <p className="flex justify-between gap-4"><span>Tu agudo en 21 días</span><span>US$37</span></p>
                 <p className="flex justify-between gap-4"><span>Sesión individual de una hora conmigo</span><span>US$55</span></p>
-                <p className="flex justify-between gap-4 border-t border-outline-variant/40 pt-2 text-on-surface-variant/80"><span>Valor real</span><span className="line-through">US$92</span></p>
+                <p className="flex justify-between gap-4 border-t border-outline-variant/40 pt-2 text-on-surface-variant"><span>Valor real</span><span className="line-through">US$92</span></p>
               </div>
               <div className="mt-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <div>
-                  <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-primary mb-1">Hasta el 25 de diciembre pagás</p>
+                  <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-primary mb-1">Hasta el 25 de diciembre pagás</p>
                   <p className="font-display text-5xl font-bold text-secondary leading-none">US$37</p>
                 </div>
                 <p className="font-serif text-sm text-on-surface-variant max-w-[16rem]">Te ahorrás US$55: la sesión va de regalo.</p>
@@ -331,7 +331,7 @@ export default function SalesPageView() {
                 Y te regalo la base, para que no tengas que salir a buscarla
               </h3>
             </div>
-            <div className="space-y-4 font-serif text-base text-on-surface-variant leading-relaxed">
+            <div className="max-w-[68ch] space-y-4 font-serif text-base text-on-surface-variant leading-relaxed">
               <p>
                 <strong className="text-primary">La Guía de 7 días — Fundamentos de la Técnica Vocal, 10 páginas, va incluida sin costo.</strong>
               </p>
@@ -351,7 +351,7 @@ export default function SalesPageView() {
       <section className="py-16 md:py-24 px-6 bg-surface-container-low">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 md:p-8">
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-secondary mb-4 flex items-center gap-2">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-4 flex items-center gap-2">
               <Check size={14} className="stroke-[2.5px]" /> Es para vos si
             </p>
             <p className="font-serif text-base text-on-surface-variant leading-relaxed">
@@ -359,7 +359,7 @@ export default function SalesPageView() {
             </p>
           </div>
           <div className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 md:p-8">
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4 flex items-center gap-2">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4 flex items-center gap-2">
               <X size={14} className="stroke-[2.5px]" /> No es para vos si
             </p>
             <div className="space-y-4 font-serif text-base text-on-surface-variant leading-relaxed">
@@ -376,7 +376,7 @@ export default function SalesPageView() {
 
       {/* Bloque 6 — Quién soy */}
       <section className="py-16 md:py-24 px-6">
-        <div className="max-w-2xl mx-auto text-center">
+        <div className="max-w-xl mx-auto text-center">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-6">Quién soy</h2>
           <div className="space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
             <p>
@@ -392,7 +392,7 @@ export default function SalesPageView() {
       {/* Bloque 7 — El precio */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-high">
         <div className="max-w-xl mx-auto bg-surface-container-lowest border border-surface-variant rounded-2xl vocal-shadow p-8 md:p-12 text-center">
-          <p className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-secondary mb-3">El precio</p>
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-3">El precio</p>
           {promoNavidadActiva() ? (
             <>
               <div className="flex justify-center mb-2"><PrecioPromo grande /></div>
@@ -418,7 +418,7 @@ export default function SalesPageView() {
 
       {/* Bloque 8 — Cierre */}
       <section className="py-16 md:py-24 px-6 bg-primary text-white">
-        <div className="max-w-2xl mx-auto text-center">
+        <div className="max-w-xl mx-auto text-center">
           <p className="font-serif text-lg leading-relaxed text-white/85 mb-4">
             Al terminar el Día 21 vas a escuchar dos grabaciones tuyas: la del primer día y la del último. Esa es la única prueba que vale, y es tuya.
           </p>

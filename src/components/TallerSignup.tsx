@@ -125,7 +125,7 @@ export default function TallerSignup({ variante, ctaLabel = 'Reservar mi lugar',
             Google solo se dibuja si n8n mandó la fecha; Apple/Outlook es un archivo fijo. */}
         <div className="w-full flex flex-col items-center gap-3 mt-4">
           <p
-            className={`font-sans text-[10px] font-bold uppercase tracking-[0.2em] ${
+            className={`font-sans text-xs font-bold uppercase tracking-[0.2em] ${
               oscuro ? 'text-white/50' : 'text-on-surface-variant'
             }`}
           >
@@ -144,7 +144,7 @@ export default function TallerSignup({ variante, ctaLabel = 'Reservar mi lugar',
           )}
           <a
             href={TALLER_ICS_URL}
-            className={`font-sans text-[11px] underline underline-offset-2 transition-colors cursor-pointer ${
+            className={`font-sans text-xs underline underline-offset-2 transition-colors cursor-pointer ${
               oscuro ? 'text-white/60 hover:text-secondary' : 'text-on-surface-variant hover:text-secondary'
             }`}
           >
@@ -168,15 +168,15 @@ export default function TallerSignup({ variante, ctaLabel = 'Reservar mi lugar',
   }
 
   const claseInput = oscuro
-    ? 'w-full bg-white/10 border rounded-xl px-4 py-3 font-serif text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors'
+    ? 'w-full bg-white/10 border rounded-xl px-4 py-3 font-serif text-sm text-white placeholder:text-white/60 focus:outline-none focus:border-secondary transition-colors'
     : 'w-full bg-surface border rounded-xl px-4 py-3 font-serif text-sm focus:outline-none focus:border-secondary transition-colors';
   const bordeNormal = oscuro ? 'border-white/25' : 'border-outline-variant';
-  const claseLabel = `font-sans text-[11px] uppercase tracking-wider font-bold ${
+  const claseLabel = `font-sans text-xs uppercase tracking-wider font-bold ${
     oscuro ? 'text-white/70' : 'text-on-surface-variant'
   }`;
   const claseBoton =
     'w-full bg-secondary hover:bg-secondary/90 disabled:opacity-70 text-white font-sans text-xs uppercase tracking-widest font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-md';
-  const claseNota = `font-serif text-[11px] leading-relaxed text-center ${
+  const claseNota = `font-serif text-xs leading-relaxed text-center ${
     oscuro ? 'text-white/50' : 'text-on-surface-variant'
   }`;
 
@@ -247,7 +247,7 @@ export default function TallerSignup({ variante, ctaLabel = 'Reservar mi lugar',
             placeholder="Tu nombre"
           />
           {errores.nombre && (
-            <span className="text-[10px] text-red-400 font-sans flex items-center gap-1">
+            <span className="text-xs text-red-400 font-sans flex items-center gap-1">
               <AlertCircle size={10} /> {errores.nombre}
             </span>
           )}
@@ -266,7 +266,7 @@ export default function TallerSignup({ variante, ctaLabel = 'Reservar mi lugar',
             placeholder="tu@correo.com"
           />
           {errores.email && (
-            <span className="text-[10px] text-red-400 font-sans flex items-center gap-1">
+            <span className="text-xs text-red-400 font-sans flex items-center gap-1">
               <AlertCircle size={10} /> {errores.email}
             </span>
           )}

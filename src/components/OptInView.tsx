@@ -111,13 +111,13 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
     <div className="w-full bg-surface pt-28 pb-20 md:pb-32 px-6 min-h-screen flex items-center">
       <div className="max-w-3xl mx-auto w-full">
         <div className="text-center mb-10">
-          <motion.span
+          <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-[10px] font-bold uppercase tracking-[0.2em] mb-6"
+            className="inline-block font-serif italic text-lg text-secondary mb-4"
           >
             {copy.eyebrow}
-          </motion.span>
+          </motion.p>
 
           <motion.h1
             initial={{ opacity: 0, y: 15 }}
@@ -150,16 +150,14 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
               <div className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center text-secondary mb-5">
                 <Sparkles size={18} />
               </div>
-              <span className="font-sans text-[10px] uppercase tracking-widest text-secondary font-bold mb-2 block">
-                Guía gratuita
-              </span>
-              <h3 className="font-display text-xl font-bold mb-4 text-white leading-tight">
+              <h2 className="font-display text-xl font-bold mb-1 text-white leading-tight">
                 {copy.leadMagnetTitle}
-              </h3>
+              </h2>
+              <p className="font-serif italic text-sm text-secondary mb-4">Guía gratuita</p>
               <ul className="space-y-3 text-sm font-serif text-primary-fixed-dim">
                 {copy.steps.map((step, i) => (
                   <li key={step} className="flex gap-3 items-start">
-                    <span className="w-5 h-5 bg-secondary/20 rounded-full flex items-center justify-center text-secondary shrink-0 mt-0.5 font-sans text-[11px] font-bold">
+                    <span className="w-5 h-5 bg-secondary/20 rounded-full flex items-center justify-center text-secondary shrink-0 mt-0.5 font-sans text-xs font-bold">
                       {i + 1}
                     </span>
                     <span>{step}</span>
@@ -175,7 +173,7 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
           {/* Right: minimal form */}
           <form onSubmit={handleSubmit} className="md:col-span-7 p-8 md:p-10 flex flex-col justify-center gap-5">
             <div className="flex flex-col gap-1.5 items-start">
-              <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+              <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                 Nombre *
               </label>
               <input
@@ -188,14 +186,14 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
                 placeholder="Tu nombre"
               />
               {errors.nombre && (
-                <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                   <AlertCircle size={10} /> {errors.nombre}
                 </span>
               )}
             </div>
 
             <div className="flex flex-col gap-1.5 items-start">
-              <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+              <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                 WhatsApp <span className="normal-case tracking-normal font-normal">(opcional)</span>
               </label>
               <input
@@ -208,7 +206,7 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
             </div>
 
             <div className="flex flex-col gap-1.5 items-start">
-              <label className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">
+              <label className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant">
                 Correo electrónico *
               </label>
               <input
@@ -221,7 +219,7 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
                 placeholder="tu@correo.com"
               />
               {errors.email && (
-                <span className="text-[10px] text-red-500 font-sans flex items-center gap-1 mt-1">
+                <span className="text-xs text-red-500 font-sans flex items-center gap-1 mt-1">
                   <AlertCircle size={10} /> {errors.email}
                 </span>
               )}
@@ -235,7 +233,7 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
               <ArrowRight size={14} />
             </button>
 
-            <p className="font-serif text-[11px] text-on-surface-variant leading-relaxed text-center">
+            <p className="font-serif text-xs text-on-surface-variant leading-relaxed text-center">
               Al enviar aceptás nuestra{' '}
               <a href="#privacidad" className="underline underline-offset-2 hover:text-secondary transition-colors">
                 política de privacidad

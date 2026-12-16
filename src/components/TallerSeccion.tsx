@@ -26,9 +26,9 @@ export default function TallerSeccion({ pagina = false }: TallerSeccionProps) {
       }`}
     >
       <div className="max-w-5xl mx-auto px-6 md:px-16 flex flex-col items-center text-center">
-        <span className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-[10px] font-bold uppercase tracking-[0.2em] mb-6">
-          Gratis · Todos los miércoles
-        </span>
+        <p className="inline-block font-serif italic text-lg text-secondary mb-4">
+          Gratis, todos los miércoles
+        </p>
 
         <Titulo className="font-display text-4xl md:text-5xl font-bold mb-6">
           Taller de técnica vocal en vivo
@@ -38,7 +38,7 @@ export default function TallerSeccion({ pagina = false }: TallerSeccionProps) {
           Ejercicios prácticos conmigo, en directo. No es una charla para escuchar: trabajas tu propia voz y sientes la diferencia en el momento. Al final dejo tiempo para tus preguntas.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 mb-10 font-sans text-[11px] uppercase tracking-widest font-bold text-white/70">
+        <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 mb-10 font-sans text-xs uppercase tracking-widest font-bold text-white/70">
           <span className="flex items-center gap-2">
             <CalendarDays size={14} className="text-secondary" />
             Miércoles 19:00 (El Salvador)

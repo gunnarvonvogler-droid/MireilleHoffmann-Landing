@@ -101,8 +101,8 @@ export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) 
           {/* 2026-09-14: oferta del programa de $37, solo para cantantes (el producto es de agudos).
               Es el momento de mayor interés: la persona acaba de pedir la guía gratis. */}
           {audience === 'cantantes' && (
-            <div className="w-full mt-10 bg-surface-container-high border border-outline-variant/40 rounded-2xl p-6 md:p-8 flex flex-col items-center">
-              <p className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-secondary mb-3">
+            <div className="w-full border-t border-outline-variant/20 mt-10 pt-8 flex flex-col items-center">
+              <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-3">
                 Cuando quieras ir más lejos
               </p>
               <p className="font-display text-2xl font-bold text-primary leading-tight mb-3">Tu agudo en 21 días</p>
@@ -121,7 +121,7 @@ export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) 
 
           {/* Taller semanal: el paso siguiente natural en el momento de mayor interés */}
           <div className="w-full border-t border-outline-variant/20 mt-10 pt-8 flex flex-col items-center">
-            <p className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-secondary mb-3">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-3">
               Gratis · Todos los miércoles
             </p>
             <p className="font-serif text-base text-on-surface-variant leading-relaxed max-w-md mb-6">
