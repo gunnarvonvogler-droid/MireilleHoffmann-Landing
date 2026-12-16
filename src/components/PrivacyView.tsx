@@ -42,7 +42,7 @@ export default function PrivacyView() {
           <h1 className="font-display text-3xl md:text-4xl font-bold text-primary mb-2 leading-tight">
             Política de privacidad
           </h1>
-          <p className="font-sans text-[11px] uppercase tracking-wider font-bold text-on-surface-variant mb-8">
+          <p className="font-sans text-xs uppercase tracking-wider font-bold text-on-surface-variant mb-8">
             Última actualización: 6 de agosto de 2026
           </p>
 

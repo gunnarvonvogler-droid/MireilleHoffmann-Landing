@@ -45,7 +45,7 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
               className="group lg:col-span-12 w-full rounded-2xl bg-secondary text-white px-6 py-5 sm:px-8 sm:py-7 text-left shadow-xl hover:shadow-2xl hover:bg-secondary/95 transition-all cursor-pointer lg:flex lg:items-center lg:gap-10"
             >
               <span className="block lg:shrink-0">
-                <span className="flex items-center gap-2 font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-white/85 mb-2">
+                <span className="flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.2em] text-white/85 mb-2">
                   <Gift size={16} /> Promo de Navidad · solo hasta el 25 de diciembre
                 </span>
                 <span className="block mb-3 lg:mb-0"><PrecioPromo claro /></span>
@@ -61,15 +61,6 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
             </motion.button>
           )}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <motion.span
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-block px-4 py-1.5 rounded-full border border-secondary text-secondary font-sans text-[10px] font-bold uppercase tracking-[0.2em] mb-6"
-            >
-              Ciencia + Arte + Cuerpo
-            </motion.span>
-            
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -152,9 +143,9 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="absolute -bottom-6 right-4 lg:-right-6 bg-white p-6 md:p-8 rounded-xl vocal-shadow max-w-[260px] border-b-4 border-secondary border-t border-l border-r border-outline-variant/10">
+              <div className="absolute -bottom-6 right-4 lg:-right-6 bg-white p-6 md:p-8 rounded-xl vocal-shadow max-w-[260px] border border-outline-variant/30">
                 <p className="font-display text-primary text-5xl md:text-6xl font-bold leading-none mb-1">20+</p>
-                <p className="font-sans text-[10px] md:text-xs text-on-surface-variant uppercase tracking-widest font-bold leading-relaxed">
+                <p className="font-sans text-xs text-on-surface-variant uppercase tracking-widest font-bold leading-relaxed">
                   Años de Trayectoria en Francia y Bolivia
                 </p>
               </div>
@@ -178,9 +169,9 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                     <Award size={20} className="stroke-[2px]" />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-base text-primary mb-1">
+                    <h3 className="font-serif font-bold text-base text-primary mb-1">
                       Certificada Chant Voix & Corps en Paris/Francia
-                    </h4>
+                    </h3>
                     <p className="font-serif text-sm text-on-surface-variant">
                       Pedagogía de la voz integrando cuerpo, movimiento y bienestar.
                     </p>
@@ -192,9 +183,9 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                     <Brain size={20} className="stroke-[2px]" />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-base text-primary mb-1">
+                    <h3 className="font-serif font-bold text-base text-primary mb-1">
                       Instructor Certificado de Yoga
-                    </h4>
+                    </h3>
                     <p className="font-serif text-sm text-on-surface-variant">
                       Alineación del cuerpo, control de la respiración y reducción del estrés.
                     </p>
@@ -206,9 +197,9 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                     <Sparkles size={20} className="stroke-[2px]" />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-base text-primary mb-1">
+                    <h3 className="font-serif font-bold text-base text-primary mb-1">
                       Enfoque en neurofisiología del aprendizaje sensorimotor
-                    </h4>
+                    </h3>
                     <p className="font-serif text-sm text-on-surface-variant">
                       Cómo reacciona el cerebro para fijar hábitos vocales estables y sin esfuerzo.
                     </p>
@@ -220,9 +211,9 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                     <Music size={20} className="stroke-[2px]" />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-base text-primary mb-1">
+                    <h3 className="font-serif font-bold text-base text-primary mb-1">
                       Metodología inspirada en la CVT de Elena Hurstel
-                    </h4>
+                    </h3>
                     <p className="font-serif text-sm text-on-surface-variant">
                       Complete Vocal Technique orientada a una pedagogía sana, precisa y moderna.
                     </p>
@@ -258,7 +249,7 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
               <p className="font-serif text-sm text-on-surface-variant leading-relaxed mb-8 flex-grow">
                 Experimentación: El primer paso es identificar las sensaciones internas y reconocer el mecanismo fisiológico en acción.
               </p>
-              <div className="text-secondary font-sans text-[10px] tracking-[0.2em] uppercase font-bold border-t border-outline-variant/10 pt-4 w-full">
+              <div className="text-secondary font-sans text-xs tracking-[0.2em] uppercase font-bold border-t border-outline-variant/10 pt-4 w-full">
                 Etapa: Experimentación
               </div>
             </div>
@@ -274,7 +265,7 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
               <p className="font-serif text-sm text-on-surface-variant leading-relaxed mb-8 flex-grow">
                 Instalación: A través de la repetición consciente, las nuevas vías neuronales se fortalecen creando una base técnica sólida.
               </p>
-              <div className="text-primary font-sans text-[10px] tracking-[0.2em] uppercase font-bold border-t border-outline-variant/10 pt-4 w-full">
+              <div className="text-primary font-sans text-xs tracking-[0.2em] uppercase font-bold border-t border-outline-variant/10 pt-4 w-full">
                 Etapa: Instalación
               </div>
             </div>
@@ -290,7 +281,7 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
               <p className="font-serif text-sm text-on-surface-variant leading-relaxed mb-8 flex-grow">
                 Automatización: La técnica se vuelve instintiva, permitiendo que la expresión artística fluya sin restricciones técnicas.
               </p>
-              <div className="text-secondary font-sans text-[10px] tracking-[0.2em] uppercase font-bold border-t border-outline-variant/10 pt-4 w-full">
+              <div className="text-secondary font-sans text-xs tracking-[0.2em] uppercase font-bold border-t border-outline-variant/10 pt-4 w-full">
                 Etapa: Automatización
               </div>
             </div>
@@ -346,13 +337,13 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                       Dominio de los pilares físicos : Flujo de aire, apoyo muscular, Twang y relajación maxilar.
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      <span className="bg-surface-container border border-surface-variant px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-on-surface font-sans">
+                      <span className="bg-surface-container border border-surface-variant px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-on-surface font-sans">
                         SOVT Training
                       </span>
-                      <span className="bg-surface-container border border-surface-variant px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-on-surface font-sans">
+                      <span className="bg-surface-container border border-surface-variant px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-on-surface font-sans">
                         Yoga Postural
                       </span>
-                      <span className="bg-surface-container border border-surface-variant px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-on-surface font-sans">
+                      <span className="bg-surface-container border border-surface-variant px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-on-surface font-sans">
                         Biofeedback
                       </span>
                     </div>
@@ -440,7 +431,7 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                     <p className="font-serif text-on-surface-variant leading-relaxed mb-4">
                       Gestión de espacios de resonancia para seguir esculpiendo la identidad vocal. Ajustes de faringe, boca y nasalidad
                     </p>
-                    <div className="p-4 bg-surface-container-low border-l-4 border-secondary rounded-r-xl">
+                    <div className="p-5 bg-surface-container-low border border-secondary/20 rounded-xl">
                       <p className="text-sm italic text-primary leading-relaxed font-serif">
                         "La voz es el único instrumento donde el músico y el instrumento son uno solo."
                       </p>
@@ -464,8 +455,8 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                   />
                 </div>
                 {/* Small indicator dots */}
-                <div className="absolute top-1/4 right-2 w-4 h-4 bg-secondary rounded-full animate-pulse shadow-lg shadow-secondary/30"></div>
-                <div className="absolute bottom-1/3 left-6 w-4 h-4 bg-primary rounded-full animate-pulse shadow-lg shadow-primary/30" style={{ animationDelay: '1.2s' }}></div>
+                <div className="absolute top-1/4 right-2 w-4 h-4 bg-secondary rounded-full shadow-lg shadow-secondary/30"></div>
+                <div className="absolute bottom-1/3 left-6 w-4 h-4 bg-primary rounded-full shadow-lg shadow-primary/30" style={{ animationDelay: '1.2s' }}></div>
               </div>
             </div>
           </div>
@@ -567,12 +558,10 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-4xl mx-auto">
             {/* Modalidad 1: Individual */}
             <div className="bg-surface-container-lowest p-8 lg:p-12 rounded-xl border border-surface-variant vocal-shadow flex flex-col items-center text-center group hover:border-secondary/30 transition-all duration-300">
-              <span className="font-sans text-[10px] tracking-[0.2em] font-bold text-on-surface-variant uppercase mb-6">
-                Enfoque Puntual
-              </span>
-              <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-8">
+              <h3 className="font-display text-3xl md:text-4xl font-bold text-primary mb-2">
                 Sesión Individual
               </h3>
+              <p className="font-serif italic text-base text-on-surface-variant mb-8">Enfoque puntual</p>
               <div className="flex items-baseline gap-1 mb-8">
                 <span className="text-5xl font-bold text-primary font-serif">$55</span>
                 <span className="text-on-surface-variant font-serif text-sm">/ hora</span>
@@ -609,15 +598,13 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
 
             {/* Modalidad 2: Programa de 10 semanas (RECOMENDADO) */}
             <div className="bg-primary p-8 lg:p-12 rounded-xl vocal-shadow flex flex-col items-center text-center text-white relative overflow-hidden group shadow-2xl">
-              <div className="absolute top-0 right-0 bg-secondary text-white px-6 py-2 rounded-bl-xl font-sans text-[9px] font-bold tracking-widest uppercase">
+              <div className="absolute top-0 right-0 bg-secondary text-white px-6 py-2 rounded-bl-xl font-sans text-xs font-bold tracking-widest uppercase">
                 RECOMENDADO
               </div>
-              <span className="font-sans text-[10px] tracking-[0.2em] font-bold text-primary-fixed-dim mb-6 uppercase">
-                Inmersión Total
-              </span>
-              <h3 className="font-display text-3xl md:text-4xl font-bold text-white mb-8">
+              <h3 className="font-display text-3xl md:text-4xl font-bold text-white mb-2">
                 Programa 10 Semanas
               </h3>
+              <p className="font-serif italic text-base text-white/80 mb-8">Inmersión total</p>
               <div className="flex items-baseline gap-1 mb-8">
                 <span className="text-5xl font-bold text-white font-serif">$500</span>
                 <span className="text-primary-fixed-dim font-serif text-sm">/ 10 sesiones</span>
@@ -750,9 +737,9 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
             </div>
 
             <div className="text-left lg:text-right flex flex-col items-start lg:items-end">
-              <h4 className="font-sans text-xs mb-4 uppercase tracking-[0.2em] text-secondary font-bold">
+              <h3 className="font-sans text-xs mb-4 uppercase tracking-[0.2em] text-secondary font-bold">
                 ¿Listo para empezar?
-              </h4>
+              </h3>
               <button
                 onClick={() => setScreen('apply')}
                 className="bg-secondary text-white px-8 py-4.5 rounded-xl font-sans text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-secondary/90 transition-all shadow-xl group cursor-pointer"
