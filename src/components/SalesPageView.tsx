@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Gift, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Check, Gift, ShieldCheck, Star, X } from 'lucide-react';
 
 // Pagina de venta de "Tu agudo en 21 dias" ($37). Decidido el 2026-09-12 (opcion A):
 // la venta vive en la web, en la misma marca que la guia gratis, y solo el pago sale
@@ -17,6 +17,31 @@ const PREGUNTAS = [
   '¿Cómo puedo sonar con más potencia sin lastimarme?',
   '¿Cómo hago para usar el diafragma?',
   'Me quedo sin aire al cantar.',
+];
+
+// Testimonios: textuales de las recomendaciones de Superprof (vault: "Testimonios - Superprof"),
+// solo el nombre de pila (Gunnar, 25/07). Son de sus clases, no del programa: el encabezado lo dice
+// (Gunnar, 18/12). La alumna de La Paz no va: nombra CVT, que no se usa como credencial.
+const TESTIMONIOS = [
+  {
+    nombre: 'Yuri Frank',
+    cita: 'Aprendí a cuidar mi voz de manera consciente, a respirar correctamente […] algo que realmente marca la diferencia es su seguimiento personalizado durante la semana, acompañando el proceso de práctica tanto de los ejercicios como de las canciones elegidas.',
+  },
+  {
+    nombre: 'Andrea',
+    cita: 'Desde el inicio sus ejercicios y explicaciones fueron didácticos, se entendían super bien y me ayudaron a mejorar muchísimo con el canto. Es súper paciente y siempre está de buen humor.',
+  },
+  {
+    nombre: 'Kaydian',
+    cita: 'Ella es absolutamente una profesional del canto, aprendí tanto que le guardo un enorme respeto hasta el día de hoy.',
+  },
+];
+
+// Muestra del material: páginas reales de los PDF del producto (Gunnar, 18/12).
+const MUESTRAS = [
+  { src: '/programa/muestra-portada.jpg', alt: 'Portada del programa Tu agudo en 21 días', pie: 'El programa: 32 páginas' },
+  { src: '/programa/muestra-dia-3.jpg', alt: 'Página del Día 3 del programa: Despertá y controlá tu barriga', pie: 'Un día: el objetivo, el porqué y los ejercicios' },
+  { src: '/programa/muestra-cuaderno.jpg', alt: 'Página del cuaderno de práctica: el mapa del cuerpo', pie: 'El cuaderno: 12 páginas para escribir encima' },
 ];
 
 const SEMANAS = [
@@ -106,7 +131,7 @@ function BotonCompra({
         <ShieldCheck size={13} /> Pago seguro con Hotmart · 7 días de garantía
       </p>
       <p className={`font-serif text-xs text-center -mt-1.5 ${claro ? 'text-white/60' : 'text-on-surface-variant'}`}>
-        US$37 · en la caja lo ves en tu moneda; en México se suma el IVA
+        US$37 · en la caja lo ves en tu moneda; en México y Chile se suma el IVA
       </p>
     </div>
   );
@@ -301,7 +326,7 @@ export default function SalesPageView() {
               transition={{ delay: 0.2 }}
               className="font-serif text-lg text-on-surface-variant leading-relaxed mb-10 max-w-xl mx-auto md:mx-0"
             >
-              La guía gratis te enseña a darte cuenta cuando forzás. Lo que no puede hacer es escucharte. En 21 días llevás el trabajo a tu propia canción, y tres veces me mandás un audio por WhatsApp y te contesto yo, a vos. Para que el agudo deje de ser el momento de la canción que te da miedo.
+              Un video de YouTube te muestra ejercicios. Lo que no puede hacer es escucharte. En 21 días, unos diez minutos por día, llevás el trabajo a tu propia canción, y tres veces me mandás un audio por WhatsApp y te contesto yo, a vos. Para que el agudo deje de ser el momento de la canción que te da miedo.
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="md:items-start flex md:block justify-center">
               <div className="md:inline-block">
@@ -398,6 +423,30 @@ export default function SalesPageView() {
         </div>
       </section>
 
+      {/* Muestra — Así se ve por dentro */}
+      <section className="py-16 md:py-24 px-6 bg-surface-container-low">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4 text-center">Así se ve por dentro</h2>
+          <p className="font-serif text-lg text-on-surface-variant text-center max-w-xl mx-auto mb-10">
+            Tres páginas reales del programa y del cuaderno, tal como te llegan.
+          </p>
+          <div className="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2">
+            {MUESTRAS.map((m) => (
+              <figure key={m.src} className="snap-center shrink-0 w-[72%] sm:w-[45%] md:w-auto">
+                <img
+                  src={m.src}
+                  alt={m.alt}
+                  loading="lazy"
+                  className="w-full rounded-xl border border-surface-variant vocal-shadow bg-white aspect-[612/792] object-cover"
+                />
+                <figcaption className="font-serif text-sm text-on-surface-variant text-center mt-3">{m.pie}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="md:hidden font-sans text-xs uppercase tracking-widest text-on-surface-variant text-center mt-4">Deslizá para ver las tres →</p>
+        </div>
+      </section>
+
       {/* Bloque 4 — Qué te llevás */}
       <section className="py-16 md:py-24 px-6">
         <div className="max-w-2xl mx-auto">
@@ -488,7 +537,7 @@ export default function SalesPageView() {
             </p>
             <div className="space-y-4 font-serif text-base text-on-surface-variant leading-relaxed">
               <p>
-                Buscás un curso completo de canto desde cero. Esto resuelve un problema y lo resuelve bien; no te enseña a cantar de arriba a abajo. Y no reemplaza la supervisión de un profesor: hay cosas que un PDF no puede darte, como escucharte y verte en vivo, o mostrarte los ejercicios para que los repitas.
+                Buscás un curso completo de canto desde cero. Esto resuelve un problema, los agudos, y lo resuelve bien; no te enseña a cantar de arriba a abajo. Tampoco son clases semanales conmigo: te escucho y te corrijo tres veces por audio, y el resto lo hacés vos, con el programa y mis audios.
               </p>
               <p>
                 Querés resultados sin practicar. Son diez minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
@@ -509,6 +558,31 @@ export default function SalesPageView() {
             <p>
               Trabajo con cantantes y con gente que usa la voz para vivir. Lo que vas a encontrar acá no lo saqué de un libro: es lo que hago todas las semanas con mis alumnos, ordenado para que puedas hacerlo solo.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonios — de sus clases, dicho de frente */}
+      <section className="py-16 md:py-24 px-6 bg-surface-container-low">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen mis alumnas y alumnos</h2>
+            <div className="flex items-center justify-center gap-1 mb-4" aria-label="5 de 5 estrellas">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} size={18} className="fill-secondary stroke-none" />
+              ))}
+            </div>
+            <p className="font-serif text-base text-on-surface-variant leading-relaxed">
+              Son alumnos de mis clases de canto, no del programa, que es nuevo. Siete recomendaciones en mi perfil de Superprof, todas de cinco estrellas.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {TESTIMONIOS.map((t) => (
+              <figure key={t.nombre} className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 vocal-shadow flex flex-col">
+                <blockquote className="font-serif text-base text-on-surface-variant leading-relaxed italic flex-1">«{t.cita}»</blockquote>
+                <figcaption className="font-sans text-xs font-bold uppercase tracking-widest text-primary mt-5">{t.nombre}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
