@@ -151,7 +151,8 @@ export default function App() {
       </main>
 
       {/* Sticky Widgets & Actions */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+      {/* En la página de venta, en el móvil, sube por encima de la barra de compra fija */}
+      <div className={`fixed right-6 z-40 flex flex-col gap-3 ${screen === 'venta-agudos' ? 'bottom-24 md:bottom-6' : 'bottom-6'}`}>
         {/* Contact/WhatsApp floating button (only on home screen) */}
         {screen === 'home' && (
           <motion.a

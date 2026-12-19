@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Gift, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Check, Gift, ShieldCheck, Star, X } from 'lucide-react';
 
 // Pagina de venta de "Tu agudo en 21 dias" ($37). Decidido el 2026-09-12 (opcion A):
 // la venta vive en la web, en la misma marca que la guia gratis, y solo el pago sale
@@ -17,6 +17,31 @@ const PREGUNTAS = [
   '¿Cómo puedo sonar con más potencia sin lastimarme?',
   '¿Cómo hago para usar el diafragma?',
   'Me quedo sin aire al cantar.',
+];
+
+// Testimonios: textuales de las recomendaciones de Superprof (vault: "Testimonios - Superprof"),
+// solo el nombre de pila (Gunnar, 25/07). Son de sus clases, no del programa: el encabezado lo dice
+// (Gunnar, 18/12). La alumna de La Paz no va: nombra CVT, que no se usa como credencial.
+const TESTIMONIOS = [
+  {
+    nombre: 'Yuri Frank',
+    cita: 'Aprendí a cuidar mi voz de manera consciente, a respirar correctamente […] algo que realmente marca la diferencia es su seguimiento personalizado durante la semana, acompañando el proceso de práctica tanto de los ejercicios como de las canciones elegidas.',
+  },
+  {
+    nombre: 'Andrea',
+    cita: 'Desde el inicio sus ejercicios y explicaciones fueron didácticos, se entendían super bien y me ayudaron a mejorar muchísimo con el canto. Es súper paciente y siempre está de buen humor.',
+  },
+  {
+    nombre: 'Kaydian',
+    cita: 'Ella es absolutamente una profesional del canto, aprendí tanto que le guardo un enorme respeto hasta el día de hoy.',
+  },
+];
+
+// Muestra del material: páginas reales de los PDF del producto (Gunnar, 18/12).
+const MUESTRAS = [
+  { src: '/programa/muestra-portada.jpg', alt: 'Portada del programa Tu agudo en 21 días', pie: 'El programa: 32 páginas' },
+  { src: '/programa/muestra-dia-3.jpg', alt: 'Página del Día 3 del programa: Despertá y controlá tu barriga', pie: 'Un día: el objetivo, el porqué y los ejercicios' },
+  { src: '/programa/muestra-cuaderno.jpg', alt: 'Página del cuaderno de práctica: el mapa del cuerpo', pie: 'El cuaderno: 12 páginas para escribir encima' },
 ];
 
 const SEMANAS = [
@@ -65,17 +90,35 @@ const INCLUYE: { titulo: string; texto: string }[] = [
   },
 ];
 
-function BotonCompra({ label = 'Empezar mis 21 días — $37', claro = false }: { label?: string; claro?: boolean }) {
-  const handleClick = () => {
-    // InitiateCheckout lo manda el píxel configurado en Hotmart al cargar su página de pago.
-    // Si también saliera de acá, Meta contaría cada intento dos veces: el clic va con nombre propio.
-    window.fbq?.('trackCustom', 'ClicBotonCompra', { value: 37, currency: 'USD', content_name: 'Tu agudo en 21 días' });
-  };
+// Clic en cualquier botón de compra. InitiateCheckout lo manda el píxel configurado en Hotmart al
+// cargar su página de pago; si también saliera de acá, Meta contaría cada intento dos veces: el clic
+// va con nombre propio. `ubicacion` dice qué botón fue (arriba, barra, medio, precio, cierre),
+// para comparar el 26/12 cuál vende (Gunnar, 18/12).
+function registrarClic(ubicacion: string) {
+  window.fbq?.('trackCustom', 'ClicBotonCompra', {
+    value: 37,
+    currency: 'USD',
+    content_name: 'Tu agudo en 21 días',
+    ubicacion,
+  });
+}
+
+function BotonCompra({
+  label = 'Empezar mis 21 días — $37',
+  claro = false,
+  ubicacion,
+  compacto = false,
+}: {
+  label?: string;
+  claro?: boolean;
+  ubicacion: string;
+  compacto?: boolean;
+}) {
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-3" data-boton-compra>
       <a
         href={CHECKOUT_URL}
-        onClick={handleClick}
+        onClick={() => registrarClic(ubicacion)}
         className={`w-full sm:w-auto font-sans text-xs uppercase tracking-widest font-bold py-4 px-10 rounded-xl flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-md ${
           claro ? 'bg-white text-primary hover:bg-surface' : 'bg-secondary hover:bg-secondary/90 text-white'
         }`}
@@ -83,12 +126,12 @@ function BotonCompra({ label = 'Empezar mis 21 días — $37', claro = false }: 
         <span>{label}</span>
         <ArrowRight size={14} />
       </a>
-      <RecordatorioPromo claro={claro} />
+      {!compacto && <RecordatorioPromo claro={claro} />}
       <p className={`font-serif text-xs flex items-center gap-1.5 ${claro ? 'text-white/70' : 'text-on-surface-variant'}`}>
         <ShieldCheck size={13} /> Pago seguro con Hotmart · 7 días de garantía
       </p>
       <p className={`font-serif text-xs text-center -mt-1.5 ${claro ? 'text-white/60' : 'text-on-surface-variant'}`}>
-        US$37 · en la caja lo ves en tu moneda; en México se suma el IVA
+        US$37 · en la caja lo ves en tu moneda; en México y Chile se suma el IVA
       </p>
     </div>
   );
@@ -114,6 +157,54 @@ export function PrecioPromo({ claro = false, grande = false }: { claro?: boolean
   );
 }
 
+// Lo que falta para el fin de la promo, en días, horas y minutos. Se refresca cada 15 s; el fin es
+// el mismo instante para todos (25/12 23:59 hora de El Salvador), esté donde esté quien mira.
+function useRestante() {
+  const [ahora, setAhora] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setAhora(Date.now()), 15_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const ms = Math.max(0, FIN_PROMO_NAVIDAD - ahora);
+  const min = Math.floor(ms / 60_000);
+  return { activa: ms > 0, dias: Math.floor(min / 1440), horas: Math.floor((min % 1440) / 60), minutos: min % 60 };
+}
+
+// Cuenta regresiva visible arriba (Gunnar, 18/12: "que se vayan viendo cuántos días, horas y
+// minutos quedan de promo"). La fecha es real: la promo termina de verdad el 25/12.
+function CuentaRegresiva() {
+  const { activa, dias, horas, minutos } = useRestante();
+  if (!activa) return null;
+  const caja = (n: number, unidad: string) => (
+    <span className="flex flex-col items-center bg-white/15 rounded-lg min-w-[3.75rem] px-2 py-1.5">
+      <span className="font-display text-2xl sm:text-3xl font-bold leading-none tabular-nums">{String(n).padStart(2, '0')}</span>
+      <span className="font-sans text-[0.75rem] uppercase tracking-widest text-white/85 mt-1">{unidad}</span>
+    </span>
+  );
+  return (
+    <div className="flex items-center gap-3 flex-wrap" aria-live="off">
+      <span className="font-sans text-xs font-bold uppercase tracking-widest text-white/85">Termina en</span>
+      <span className="flex gap-2">
+        {caja(dias, dias === 1 ? 'día' : 'días')}
+        {caja(horas, 'horas')}
+        {caja(minutos, 'min')}
+      </span>
+    </div>
+  );
+}
+
+// Versión corta para la barra de abajo: "6 d 4 h 35 min".
+function RestanteCorto() {
+  const { activa, dias, horas, minutos } = useRestante();
+  if (!activa) return null;
+  return (
+    <span className="tabular-nums">
+      {dias > 0 && `${dias} d `}
+      {horas} h {minutos} min
+    </span>
+  );
+}
+
 function PromoNavidad() {
   return (
     <motion.div
@@ -121,16 +212,74 @@ function PromoNavidad() {
       animate={{ opacity: 1, y: 0 }}
       className="md:col-span-12 rounded-2xl bg-secondary text-white px-6 py-5 sm:px-8 sm:py-7 text-left shadow-xl md:flex md:items-center md:gap-10"
     >
-      <div className="md:shrink-0">
-        <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-white/85 flex items-center gap-2 mb-3">
+      <div className="md:shrink-0 space-y-4">
+        <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-white/85 flex items-center gap-2">
           <Gift size={16} /> Promo de Navidad · solo hasta el 25 de diciembre
         </p>
-        <div className="mb-3 md:mb-0"><PrecioPromo claro /></div>
+        <PrecioPromo claro />
+        <CuentaRegresiva />
       </div>
-      <p className="font-serif text-sm sm:text-base md:text-lg text-white/90 leading-relaxed md:border-l md:border-white/25 md:pl-10">
-        Si entrás antes del 25, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
-      </p>
+      <div className="mt-4 md:mt-0 md:border-l md:border-white/25 md:pl-10 space-y-5">
+        <p className="font-serif text-sm sm:text-base md:text-lg text-white/90 leading-relaxed">
+          Si entrás antes del 25, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
+        </p>
+        <div className="md:flex md:justify-start">
+          <BotonCompra claro compacto label="Quiero mi promo — $37" ubicacion="arriba" />
+        </div>
+      </div>
     </motion.div>
+  );
+}
+
+// Barra fija abajo, solo en el móvil (Gunnar, 18/12): aparece cuando no se ve ningún botón de compra
+// y desaparece cerca del final de la página, para no tapar el pie.
+function BarraCompraMovil() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const botones = new Set<Element>();
+    const calcular = () => {
+      const pasoArriba = window.scrollY > 300;
+      const cercaDelFinal = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 250;
+      setVisible(pasoArriba && !cercaDelFinal && botones.size === 0);
+    };
+    const obs = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) botones.add(e.target);
+        else botones.delete(e.target);
+      }
+      calcular();
+    });
+    document.querySelectorAll('[data-boton-compra]').forEach((el) => obs.observe(el));
+    window.addEventListener('scroll', calcular, { passive: true });
+    calcular();
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', calcular);
+    };
+  }, []);
+  const promo = promoNavidadActiva();
+  return (
+    <div
+      className={`md:hidden fixed bottom-0 inset-x-0 z-40 bg-primary text-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.18)] flex items-center justify-between gap-3 transition-transform duration-300 ${
+        visible ? 'translate-y-0' : 'translate-y-full'
+      }`}
+      aria-hidden={!visible}
+    >
+      <div className="leading-tight">
+        <p className="font-display text-xl font-bold">US$37</p>
+        <p className="font-sans text-xs text-white/85">
+          {promo ? <>+ 1 h de regalo · quedan <RestanteCorto /></> : 'pago único · 7 días de garantía'}
+        </p>
+      </div>
+      <a
+        href={CHECKOUT_URL}
+        onClick={() => registrarClic('barra')}
+        tabIndex={visible ? 0 : -1}
+        className="shrink-0 bg-secondary hover:bg-secondary/90 text-primary font-sans text-xs uppercase tracking-widest font-bold py-3.5 px-5 rounded-xl flex items-center gap-2"
+      >
+        Comprar <ArrowRight size={14} />
+      </a>
+    </div>
   );
 }
 
@@ -177,11 +326,11 @@ export default function SalesPageView() {
               transition={{ delay: 0.2 }}
               className="font-serif text-lg text-on-surface-variant leading-relaxed mb-10 max-w-xl mx-auto md:mx-0"
             >
-              La guía gratis te enseña a darte cuenta cuando forzás. Lo que no puede hacer es escucharte. En 21 días llevás el trabajo a tu propia canción, y tres veces me mandás un audio por WhatsApp y te contesto yo, a vos. Para que el agudo deje de ser el momento de la canción que te da miedo.
+              Un video de YouTube te muestra ejercicios. Lo que no puede hacer es escucharte. En 21 días, unos diez minutos por día, llevás el trabajo a tu propia canción, y tres veces me mandás un audio por WhatsApp y te contesto yo, a vos. Para que el agudo deje de ser el momento de la canción que te da miedo.
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="md:items-start flex md:block justify-center">
               <div className="md:inline-block">
-                <BotonCompra />
+                <BotonCompra ubicacion="titular" />
               </div>
             </motion.div>
           </div>
@@ -274,6 +423,33 @@ export default function SalesPageView() {
         </div>
       </section>
 
+      {/* Muestra — Así se ve por dentro */}
+      <section className="py-16 md:py-24 px-6 bg-surface-container-low">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4 text-center">Así se ve por dentro</h2>
+          <p className="font-serif text-lg text-on-surface-variant text-center max-w-xl mx-auto mb-10">
+            Tres páginas reales del programa y del cuaderno, tal como te llegan.
+          </p>
+          <div className="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2">
+            {MUESTRAS.map((m) => (
+              <figure key={m.src} className="snap-center shrink-0 w-[72%] sm:w-[45%] md:w-auto">
+                <img
+                  src={m.src}
+                  alt={m.alt}
+                  // Sin lazy: con el servidor lejos, cargar recién al llegar dejaba cajas blancas ~1 s.
+                  // Baja prioridad para no frenar la primera pantalla.
+                  fetchPriority="low"
+                  decoding="async"
+                  className="w-full rounded-xl border border-surface-variant vocal-shadow bg-white aspect-[612/792] object-cover"
+                />
+                <figcaption className="font-serif text-sm text-on-surface-variant text-center mt-3">{m.pie}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="md:hidden font-sans text-xs uppercase tracking-widest text-on-surface-variant text-center mt-4">Deslizá para ver las tres →</p>
+        </div>
+      </section>
+
       {/* Bloque 4 — Qué te llevás */}
       <section className="py-16 md:py-24 px-6">
         <div className="max-w-2xl mx-auto">
@@ -318,7 +494,7 @@ export default function SalesPageView() {
                 </div>
                 <p className="font-serif text-sm text-on-surface-variant max-w-[16rem]">Te ahorrás US$55: la sesión va de regalo.</p>
               </div>
-              <div className="mt-7"><BotonCompra label="Quiero mi promo de Navidad — $37" /></div>
+              <div className="mt-7"><BotonCompra label="Quiero mi promo de Navidad — $37" ubicacion="que-te-llevas" /></div>
             </div>
           )}
 
@@ -364,7 +540,7 @@ export default function SalesPageView() {
             </p>
             <div className="space-y-4 font-serif text-base text-on-surface-variant leading-relaxed">
               <p>
-                Buscás un curso completo de canto desde cero. Esto resuelve un problema y lo resuelve bien; no te enseña a cantar de arriba a abajo. Y no reemplaza la supervisión de un profesor: hay cosas que un PDF no puede darte, como escucharte y verte en vivo, o mostrarte los ejercicios para que los repitas.
+                Buscás un curso completo de canto desde cero. Esto resuelve un problema, los agudos, y lo resuelve bien; no te enseña a cantar de arriba a abajo. Tampoco son clases semanales conmigo: te escucho y te corrijo tres veces por audio, y el resto lo hacés vos, con el programa y mis audios.
               </p>
               <p>
                 Querés resultados sin practicar. Son diez minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
@@ -385,6 +561,31 @@ export default function SalesPageView() {
             <p>
               Trabajo con cantantes y con gente que usa la voz para vivir. Lo que vas a encontrar acá no lo saqué de un libro: es lo que hago todas las semanas con mis alumnos, ordenado para que puedas hacerlo solo.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonios — de sus clases, dicho de frente */}
+      <section className="py-16 md:py-24 px-6 bg-surface-container-low">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen mis alumnas y alumnos</h2>
+            <div className="flex items-center justify-center gap-1 mb-4" aria-label="5 de 5 estrellas">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} size={18} className="fill-secondary stroke-none" />
+              ))}
+            </div>
+            <p className="font-serif text-base text-on-surface-variant leading-relaxed">
+              Son alumnos de mis clases de canto, no del programa, que es nuevo. Siete recomendaciones en mi perfil de Superprof, todas de cinco estrellas.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {TESTIMONIOS.map((t) => (
+              <figure key={t.nombre} className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 vocal-shadow flex flex-col">
+                <blockquote className="font-serif text-base text-on-surface-variant leading-relaxed italic flex-1">«{t.cita}»</blockquote>
+                <figcaption className="font-sans text-xs font-bold uppercase tracking-widest text-primary mt-5">{t.nombre}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -412,7 +613,7 @@ export default function SalesPageView() {
           <p className="font-serif text-base text-on-surface-variant leading-relaxed mb-8">
             <strong className="text-primary">Y no arriesgás nada.</strong> Si lo hacés durante siete días y sentís que no es para vos, me escribís y te devuelvo el dinero. Sin explicaciones y sin mala cara.
           </p>
-          <BotonCompra />
+          <BotonCompra ubicacion="precio" />
         </div>
       </section>
 
@@ -430,9 +631,10 @@ export default function SalesPageView() {
               Y si entrás antes del 25 de diciembre, la primera vez que me escuchás en vivo es en tu sesión de regalo.
             </p>
           )}
-          <BotonCompra claro />
+          <BotonCompra claro ubicacion="cierre" />
         </div>
       </section>
+      <BarraCompraMovil />
     </div>
   );
 }
