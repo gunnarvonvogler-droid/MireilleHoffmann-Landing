@@ -436,7 +436,10 @@ export default function SalesPageView() {
                 <img
                   src={m.src}
                   alt={m.alt}
-                  loading="lazy"
+                  // Sin lazy: con el servidor lejos, cargar recién al llegar dejaba cajas blancas ~1 s.
+                  // Baja prioridad para no frenar la primera pantalla.
+                  fetchPriority="low"
+                  decoding="async"
                   className="w-full rounded-xl border border-surface-variant vocal-shadow bg-white aspect-[612/792] object-cover"
                 />
                 <figcaption className="font-serif text-sm text-on-surface-variant text-center mt-3">{m.pie}</figcaption>
