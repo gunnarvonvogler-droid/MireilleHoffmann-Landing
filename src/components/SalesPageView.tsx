@@ -328,7 +328,7 @@ export default function SalesPageView() {
               transition={{ delay: 0.2 }}
               className="font-serif text-lg text-on-surface-variant leading-relaxed mb-10 max-w-xl mx-auto md:mx-0"
             >
-              Son 21 días, unos diez minutos por día, con tu propia canción. Y no practicás a ciegas: tres veces me mandás un audio por WhatsApp, lo escucho yo y te digo qué le pasa a tu voz.
+              Son 21 días, diez a quince minutos por día, con tu propia canción. Y no practicás a ciegas: tres veces me mandás un audio por WhatsApp, lo escucho yo y te digo qué le pasa a tu voz.
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="md:items-start flex md:block justify-center">
               <div className="md:inline-block">
@@ -479,7 +479,7 @@ export default function SalesPageView() {
           </div>
           <div className="max-w-xl mx-auto space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
             <p>
-              Veintiún días. Diez minutos por día. El programa son 31 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
+              Veintiún días. Diez a quince minutos por día. El programa son 31 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
             </p>
             <p>
               Y el orden termina en un lugar concreto: tu canción. En la última semana llevás todo el trabajo a la frase con el agudo que hoy no te sale.{' '}
@@ -609,7 +609,7 @@ export default function SalesPageView() {
                 Buscás un curso completo de canto desde cero. Esto resuelve un problema, los agudos, y lo resuelve bien; no te enseña a cantar de arriba a abajo. Tampoco son clases semanales conmigo: te escucho y te corrijo tres veces por audio, y el resto lo hacés vos, con el programa y mis audios.
               </p>
               <p>
-                Querés resultados sin practicar. Son diez minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
+                Querés resultados sin practicar. Son diez a quince minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
               </p>
             </div>
           </div>
