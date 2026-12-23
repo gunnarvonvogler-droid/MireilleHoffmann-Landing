@@ -141,7 +141,7 @@ function BotonCompra({
 }
 
 // Promo de Navidad 2026, aprobada por Gunnar el 21/11: $37 + sesion individual de 1 h de regalo
-// (valor $55) por comprar antes del 25/12, usable hasta el 1/04/2027. La franja se apaga sola
+// (valor $55) por comprar hasta el 25/12, usable hasta el 1/04/2027. La franja se apaga sola
 // al terminar el 25/12 en hora de El Salvador (UTC-6). Vault: "Promo de Navidad 2026 - plan de venta".
 const FIN_PROMO_NAVIDAD = Date.parse('2026-12-26T00:00:00-06:00');
 export function promoNavidadActiva(ahora: number = Date.now()) {
@@ -224,7 +224,7 @@ function PromoNavidad() {
       </div>
       <div className="mt-4 md:mt-0 md:border-l md:border-white/25 md:pl-10 space-y-5">
         <p className="font-serif text-sm sm:text-base md:text-lg text-white/90 leading-relaxed">
-          Si entrás antes del 25, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
+          Si entrás hasta el 25 de diciembre, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
         </p>
         <div className="md:flex md:justify-start">
           <BotonCompra claro compacto label="Quiero mi promo — $37" ubicacion="promo" />
@@ -291,7 +291,7 @@ function RecordatorioPromo({ claro = false }: { claro?: boolean }) {
   if (!promoNavidadActiva()) return null;
   return (
     <p className={`font-sans text-xs font-bold uppercase tracking-widest text-center flex items-center gap-1.5 ${claro ? 'text-white' : 'text-secondary'}`}>
-      <Gift size={13} /> + 1 h conmigo de regalo si entrás antes del 25/12
+      <Gift size={13} /> + 1 h conmigo de regalo si entrás hasta el 25/12
     </p>
   );
 }
@@ -527,7 +527,7 @@ export default function SalesPageView() {
                   <Gift size={15} />
                 </span>
                 <p className="font-serif text-base text-white/90 leading-relaxed">
-                  <strong className="text-white">Regalo de Navidad: una sesión individual de una hora conmigo</strong> — en línea, en vivo, solo vos y yo. Vale US$55 y te la regalo si entrás antes del 25 de diciembre. La usás cuando quieras hasta el 1 de abril.
+                  <strong className="text-white">Regalo de Navidad: una sesión individual de una hora conmigo</strong> — en línea, en vivo, solo vos y yo. Vale US$55 y te la regalo si entrás hasta el 25 de diciembre. La usás cuando quieras hasta el 1 de abril.
                 </p>
               </li>
             )}
@@ -639,7 +639,7 @@ export default function SalesPageView() {
             <>
               <div className="flex justify-center mb-2"><PrecioPromo grande /></div>
               <p className="font-serif text-base text-on-surface-variant mb-6">
-                pago único · <strong className="text-secondary">incluye tu sesión de una hora conmigo de regalo</strong> si entrás antes del 25 de diciembre
+                pago único · <strong className="text-secondary">incluye tu sesión de una hora conmigo de regalo</strong> si entrás hasta el 25 de diciembre
               </p>
             </>
           ) : (
@@ -669,7 +669,7 @@ export default function SalesPageView() {
           </p>
           {promoNavidadActiva() && (
             <p className="font-serif text-lg text-white mb-6">
-              Y si entrás antes del 25 de diciembre, la primera vez que me escuchás en vivo es en tu sesión de regalo.
+              Y si entrás hasta el 25 de diciembre, la primera vez que me escuchás en vivo es en tu sesión de regalo.
             </p>
           )}
           <BotonCompra claro ubicacion="cierre" />
