@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalendarDays, Clock, Video } from 'lucide-react';
 import TallerSignup from './TallerSignup';
+import { TALLER_EN_PAUSA } from '../lib/taller';
 
 interface TallerSeccionProps {
   /**
@@ -18,6 +19,31 @@ interface TallerSeccionProps {
  */
 export default function TallerSeccion({ pagina = false }: TallerSeccionProps) {
   const Titulo = pagina ? 'h1' : 'h2';
+
+  // En pausa: la franja de la home no se dibuja; la página se queda, porque su link ya
+  // está repartido en redes, mensajes y correos, y tiene que explicar qué pasa.
+  if (TALLER_EN_PAUSA) {
+    if (!pagina) return null;
+    return (
+      <div className="w-full bg-surface pt-24 md:pt-28 pb-12 md:pb-20 px-4 md:px-6 min-h-screen">
+        <section className="bg-primary text-white w-full max-w-5xl mx-auto rounded-3xl py-14 md:py-20">
+          <div className="max-w-5xl mx-auto px-6 md:px-16 flex flex-col items-center text-center">
+            <h1 className="font-display text-4xl md:text-5xl font-bold mb-6">El taller de los miércoles está en pausa</h1>
+            <p className="font-serif text-lg text-white/80 max-w-2xl leading-relaxed mb-10">
+              Por ahora no hay talleres en vivo ni inscripciones abiertas, y todavía no hay fecha de regreso. Gracias por tu interés.
+            </p>
+            <a
+              href="#"
+              className="bg-secondary hover:bg-secondary/90 text-white font-sans text-xs uppercase tracking-widest font-bold py-4 px-8 rounded-xl transition-colors shadow-md"
+            >
+              Ir al inicio
+            </a>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   const seccion = (
     <section
       id={pagina ? undefined : 'taller'}

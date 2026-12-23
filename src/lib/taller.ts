@@ -16,6 +16,13 @@
  */
 export const TALLER_WEBHOOK_URL = 'https://n8n.gvvops.com/webhook/taller-sitio';
 
+/**
+ * Taller en pausa hasta nuevo aviso (pedido de Mimi, aprobado por Gunnar, 22/12/2026).
+ * Con `true`, las invitaciones a anotarse desaparecen y `#taller-gratis` dice que está en
+ * pausa. Para reabrirlo: `false` acá y `TALLER_EN_PAUSA = false` en los cinco flujos de n8n.
+ */
+export const TALLER_EN_PAUSA: boolean = true;
+
 /** Duración real del taller, en minutos. Vive acá porque solo la usa el botón de agendar. */
 export const TALLER_DURACION_MIN = 45;
 

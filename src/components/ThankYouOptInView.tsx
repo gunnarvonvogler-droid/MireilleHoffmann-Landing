@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { CheckCircle, Download } from 'lucide-react';
 import { Audience } from '../types';
 import TallerSignup from './TallerSignup';
+import { TALLER_EN_PAUSA } from '../lib/taller';
 import { OptInRecordado, nombreRecordado, optInReciente } from '../lib/optinMemoria';
 
 interface ThankYouOptInViewProps {
@@ -120,6 +121,7 @@ export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) 
           )}
 
           {/* Taller semanal: el paso siguiente natural en el momento de mayor interés */}
+          {!TALLER_EN_PAUSA && (
           <div className="w-full border-t border-outline-variant/20 mt-10 pt-8 flex flex-col items-center">
             <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-3">
               Gratis · Todos los miércoles
@@ -131,6 +133,7 @@ export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) 
             </p>
             <TallerSignup variante="claro" ctaLabel="Reservar mi lugar en el taller" prefill={prefill} />
           </div>
+          )}
         </motion.div>
       </div>
     </div>

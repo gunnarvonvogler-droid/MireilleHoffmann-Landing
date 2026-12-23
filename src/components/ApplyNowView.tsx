@@ -1,3 +1,4 @@
+import { TALLER_EN_PAUSA } from '../lib/taller';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle, AlertCircle, Send, Calendar, ArrowRight, Instagram, Link2, Mail, Check } from 'lucide-react';
@@ -410,6 +411,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                     </a>
                   </div>
 
+                  {!TALLER_EN_PAUSA && (
                   <div className="w-full bg-surface-container-low border border-surface-variant rounded-xl p-6 mb-10 text-left">
                     <div className="flex items-center gap-2 mb-3">
                       <Calendar size={16} className="text-secondary" />
@@ -430,6 +432,7 @@ export default function ApplyNowView({ selectedPlan }: ApplyNowViewProps) {
                       <ArrowRight size={14} />
                     </a>
                   </div>
+                  )}
 
                   <div className="flex flex-col sm:flex-row gap-4 w-full">
                     <button
