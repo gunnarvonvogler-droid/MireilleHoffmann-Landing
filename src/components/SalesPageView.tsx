@@ -44,6 +44,13 @@ const MUESTRAS = [
   { src: '/programa/muestra-cuaderno.jpg', alt: 'Página del cuaderno de práctica: el mapa del cuerpo', pie: 'El cuaderno: 12 páginas para escribir encima' },
 ];
 
+// Clips del video largo de Mimi "Por qué te cansas al cantar" (Gunnar, 22/12): que se la vea enseñar.
+const CLIPS = [
+  { id: 'no-te-falta-aire', titulo: 'No te falta aire. Te sobra.', pie: 'La prueba de la pajilla · 1 min' },
+  { id: 'tres-elasticos', titulo: 'Tres elásticos, tres energías.', pie: 'Preparar el cuerpo para el agudo · 55 s' },
+  { id: 'el-aire-nunca-cambia', titulo: 'El aire nunca cambia. ¿Qué sí cambia?', pie: 'Lo que pide una nota alta · 48 s' },
+];
+
 const SEMANAS = [
   {
     nombre: 'Semana 1 · Sentir',
@@ -81,10 +88,6 @@ const INCLUYE: { titulo: string; texto: string }[] = [
     texto: 'Armada por vos, para el Día 22 en adelante.',
   },
   {
-    titulo: 'Invitación al taller en vivo de los miércoles',
-    texto: 'Mientras dure tu programa, si te gusta practicar acompañado. No es obligatorio, y no perdés ninguna corrección si no vas.',
-  },
-  {
     titulo: 'Acceso para siempre',
     texto: 'Se descarga y es tuyo.',
   },
@@ -92,7 +95,7 @@ const INCLUYE: { titulo: string; texto: string }[] = [
 
 // Clic en cualquier botón de compra. InitiateCheckout lo manda el píxel configurado en Hotmart al
 // cargar su página de pago; si también saliera de acá, Meta contaría cada intento dos veces: el clic
-// va con nombre propio. `ubicacion` dice qué botón fue (arriba, barra, medio, precio, cierre),
+// va con nombre propio. `ubicacion` dice qué botón fue (titular, promo, barra, que-te-llevas, precio, cierre),
 // para comparar el 26/12 cuál vende (Gunnar, 18/12).
 function registrarClic(ubicacion: string) {
   window.fbq?.('trackCustom', 'ClicBotonCompra', {
@@ -224,7 +227,7 @@ function PromoNavidad() {
           Si entrás antes del 25, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
         </p>
         <div className="md:flex md:justify-start">
-          <BotonCompra claro compacto label="Quiero mi promo — $37" ubicacion="arriba" />
+          <BotonCompra claro compacto label="Quiero mi promo — $37" ubicacion="promo" />
         </div>
       </div>
     </motion.div>
@@ -303,7 +306,6 @@ export default function SalesPageView() {
       {/* Titular y bajada */}
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-6">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
-          {promoNavidadActiva() && <PromoNavidad />}
           <div className="md:col-span-7 text-center md:text-left">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -318,7 +320,7 @@ export default function SalesPageView() {
               transition={{ delay: 0.1 }}
               className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-primary leading-[1.05] mb-6"
             >
-              Ese agudo que te arde, mandámelo. Lo escucho yo y te digo qué le pasa a tu voz.
+              Imaginá llegar al agudo de tu canción sin que te arda la garganta.
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 15 }}
@@ -326,7 +328,7 @@ export default function SalesPageView() {
               transition={{ delay: 0.2 }}
               className="font-serif text-lg text-on-surface-variant leading-relaxed mb-10 max-w-xl mx-auto md:mx-0"
             >
-              Un video de YouTube te muestra ejercicios. Lo que no puede hacer es escucharte. En 21 días, unos diez minutos por día, llevás el trabajo a tu propia canción, y tres veces me mandás un audio por WhatsApp y te contesto yo, a vos. Para que el agudo deje de ser el momento de la canción que te da miedo.
+              Son 21 días, unos diez minutos por día, con tu propia canción. Y no practicás a ciegas: tres veces me mandás un audio por WhatsApp, lo escucho yo y te digo qué le pasa a tu voz.
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="md:items-start flex md:block justify-center">
               <div className="md:inline-block">
@@ -348,6 +350,73 @@ export default function SalesPageView() {
           </motion.div>
         </div>
       </section>
+
+      {/* Clips — Mimi enseñando */}
+      <section className="py-16 md:py-24 px-6 bg-surface-container-low">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4 text-center">Probá ahora cómo enseño</h2>
+          <p className="font-serif text-lg text-on-surface-variant text-center max-w-xl mx-auto mb-10">
+            Tres ideas cortas para probar en tu casa, con tu voz.
+          </p>
+          <div className="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2">
+            {CLIPS.map((c) => (
+              <figure key={c.id} className="snap-center shrink-0 w-[72%] sm:w-[45%] md:w-auto">
+                <video
+                  src={`/programa/clips/${c.id}.mp4`}
+                  poster={`/programa/clips/${c.id}.jpg`}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label={`Mireille Hoffmann enseña: ${c.titulo}`}
+                  // Un clip a la vez: al darle play a uno se pausan los otros.
+                  onPlay={(e) => {
+                    const actual = e.currentTarget;
+                    document.querySelectorAll('video').forEach((v) => v !== actual && v.pause());
+                  }}
+                  className="w-full rounded-xl vocal-shadow bg-primary aspect-[9/16] object-cover"
+                />
+                <figcaption className="text-center mt-3">
+                  <span className="block font-display text-lg font-bold text-primary leading-snug">{c.titulo}</span>
+                  <span className="block font-serif text-sm text-on-surface-variant mt-1">{c.pie}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="md:hidden font-sans text-xs uppercase tracking-widest text-on-surface-variant text-center mt-4">Deslizá para ver los tres →</p>
+        </div>
+      </section>
+
+      {/* Testimonios — de sus clases, dicho de frente */}
+      <section className="py-16 md:py-24 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen mis alumnas y alumnos</h2>
+            <div className="flex items-center justify-center gap-1 mb-4" aria-label="5 de 5 estrellas">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} size={18} className="fill-secondary stroke-none" />
+              ))}
+            </div>
+            <p className="font-serif text-base text-on-surface-variant leading-relaxed">
+              Son alumnos de mis clases de canto, no del programa, que es nuevo. Siete recomendaciones en mi perfil de Superprof, todas de cinco estrellas.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {TESTIMONIOS.map((t) => (
+              <figure key={t.nombre} className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 vocal-shadow flex flex-col">
+                <blockquote className="font-serif text-base text-on-surface-variant leading-relaxed italic flex-1">«{t.cita}»</blockquote>
+                <figcaption className="font-sans text-xs font-bold uppercase tracking-widest text-primary mt-5">{t.nombre}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Promo de Navidad: después de ver el resultado, a Mimi y a sus alumnos (Gunnar, 22/12) */}
+      {promoNavidadActiva() && (
+        <section className="pb-16 md:pb-24 px-6">
+          <div className="max-w-5xl mx-auto"><PromoNavidad /></div>
+        </section>
+      )}
 
       {/* Bloque 1 — El dolor, en sus palabras */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-low">
@@ -386,9 +455,6 @@ export default function SalesPageView() {
             </p>
             <p>
               <strong className="text-white">Y te contesto a vos, en privado, por WhatsApp.</strong> Qué escucho en tu voz, qué corregiría, y con qué ejercicio del programa. No tenés que reservarte una hora ni coincidir con nadie: mandás tu audio cuando te toque, y te respondo yo.
-            </p>
-            <p>
-              Además, todos los miércoles doy un taller en vivo y gratuito, y estás invitado mientras dure tu programa. <strong className="text-white">No hace falta que vengas</strong> —tus tres correcciones te llegan igual—, pero si venís, escuchar cómo corrijo la voz de otra persona enseña muchísimo: casi siempre le pasa lo mismo que a vos.
             </p>
           </div>
         </div>
@@ -565,31 +631,6 @@ export default function SalesPageView() {
         </div>
       </section>
 
-      {/* Testimonios — de sus clases, dicho de frente */}
-      <section className="py-16 md:py-24 px-6 bg-surface-container-low">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen mis alumnas y alumnos</h2>
-            <div className="flex items-center justify-center gap-1 mb-4" aria-label="5 de 5 estrellas">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={18} className="fill-secondary stroke-none" />
-              ))}
-            </div>
-            <p className="font-serif text-base text-on-surface-variant leading-relaxed">
-              Son alumnos de mis clases de canto, no del programa, que es nuevo. Siete recomendaciones en mi perfil de Superprof, todas de cinco estrellas.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {TESTIMONIOS.map((t) => (
-              <figure key={t.nombre} className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 vocal-shadow flex flex-col">
-                <blockquote className="font-serif text-base text-on-surface-variant leading-relaxed italic flex-1">«{t.cita}»</blockquote>
-                <figcaption className="font-sans text-xs font-bold uppercase tracking-widest text-primary mt-5">{t.nombre}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Bloque 7 — El precio */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-high">
         <div className="max-w-xl mx-auto bg-surface-container-lowest border border-surface-variant rounded-2xl vocal-shadow p-8 md:p-12 text-center">
@@ -608,7 +649,7 @@ export default function SalesPageView() {
             </>
           )}
           <p className="font-serif text-base text-on-surface-variant leading-relaxed mb-6">
-            Un curso de canto en español no baja de $55, y los que tienen acompañamiento personal andan entre $65 y $244. Este cuesta menos porque hace una sola cosa — pero la hace entera, y con mi corrección adentro.
+            Cuesta esto porque hace una sola cosa, los agudos. Pero la hace entera, y con mi corrección adentro.
           </p>
           <p className="font-serif text-base text-on-surface-variant leading-relaxed mb-8">
             <strong className="text-primary">Y no arriesgás nada.</strong> Si lo hacés durante siete días y sentís que no es para vos, me escribís y te devuelvo el dinero. Sin explicaciones y sin mala cara.

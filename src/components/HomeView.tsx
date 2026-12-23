@@ -629,12 +629,6 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
                   </div>
                   <span>Guía de los 3 fundamentos y curso «Tu agudo en 21 días», con audios</span>
                 </li>
-                <li className="flex items-center gap-3 text-sm text-primary-fixed font-serif">
-                  <div className="w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-white shrink-0">
-                    <Star size={10} className="fill-white stroke-none" />
-                  </div>
-                  <span>Taller en línea de los miércoles</span>
-                </li>
               </ul>
 
               <button
