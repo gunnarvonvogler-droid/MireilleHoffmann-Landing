@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import BioMireille from './BioMireille';
 import { ArrowRight, Check, Gift, ShieldCheck, Star, X } from 'lucide-react';
 
 // Pagina de venta de "Tu agudo en 21 dias" ($37). Decidido el 2026-09-12 (opcion A):
@@ -342,11 +343,14 @@ export default function SalesPageView() {
             transition={{ delay: 0.2 }}
             className="md:col-span-5"
           >
-            <img
-              src="/programa/mimi-retrato.jpg"
-              alt="Mireille Hoffmann, cantante y vocal coach"
-              className="w-full max-w-sm mx-auto rounded-2xl vocal-shadow object-cover aspect-[4/5]"
-            />
+            <picture>
+              <source media="(max-width: 639px)" srcSet="/portada/mimi-cantando-celular.jpg" />
+              <img
+                src="/portada/mimi-cantando.jpg"
+                alt="Mireille Hoffmann cantando en vivo"
+                className="w-full max-w-sm mx-auto rounded-2xl vocal-shadow object-cover aspect-[56/59] sm:aspect-[4/5]"
+              />
+            </picture>
           </motion.div>
         </div>
       </section>
@@ -616,20 +620,8 @@ export default function SalesPageView() {
         </div>
       </section>
 
-      {/* Bloque 6 — Quién soy */}
-      <section className="py-16 md:py-24 px-6">
-        <div className="max-w-xl mx-auto text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-6">Quién soy</h2>
-          <div className="space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
-            <p>
-              Soy Mireille Hoffmann. Como cantante, llevo más de veinte años en escenarios de Francia y Latinoamérica. Paralelamente, soy vocal coach certificada en <em>Chant Voix &amp; Corps</em>, en París.
-            </p>
-            <p>
-              Trabajo con cantantes y con gente que usa la voz para vivir. Lo que vas a encontrar acá no lo saqué de un libro: es lo que hago todas las semanas con mis alumnos, ordenado para que puedas hacerlo solo.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Bloque 6 — Quién soy: el mismo bloque que la portada (Gunnar, 23/12) */}
+      <BioMireille id="quien-soy" />
 
       {/* Bloque 7 — El precio */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-high">
