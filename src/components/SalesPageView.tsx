@@ -39,7 +39,7 @@ const TESTIMONIOS = [
 
 // Muestra del material: páginas reales de los PDF del producto (Gunnar, 18/12).
 const MUESTRAS = [
-  { src: '/programa/muestra-portada.jpg', alt: 'Portada del programa Tu agudo en 21 días', pie: 'El programa: 32 páginas' },
+  { src: '/programa/muestra-portada.jpg', alt: 'Portada del programa Tu agudo en 21 días', pie: 'El programa: 31 páginas' },
   { src: '/programa/muestra-dia-3.jpg', alt: 'Página del Día 3 del programa: Despertá y controlá tu barriga', pie: 'Un día: el objetivo, el porqué y los ejercicios' },
   { src: '/programa/muestra-cuaderno.jpg', alt: 'Página del cuaderno de práctica: el mapa del cuerpo', pie: 'El cuaderno: 12 páginas para escribir encima' },
 ];
@@ -69,7 +69,7 @@ const SEMANAS = [
 const INCLUYE: { titulo: string; texto: string }[] = [
   {
     titulo: 'El programa de 21 días',
-    texto: '32 páginas, 2 o 3 ejercicios por día con el porqué de cada uno y espacio para anotar lo que sentiste. No es una lista de tips: es un orden.',
+    texto: '31 páginas, 2 o 3 ejercicios por día con el porqué de cada uno y espacio para anotar lo que sentiste. No es una lista de tips: es un orden.',
   },
   {
     titulo: 'El cuaderno de práctica',
@@ -479,7 +479,7 @@ export default function SalesPageView() {
           </div>
           <div className="max-w-xl mx-auto space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
             <p>
-              Veintiún días. Diez minutos por día. El programa son 32 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
+              Veintiún días. Diez minutos por día. El programa son 31 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
             </p>
             <p>
               Y el orden termina en un lugar concreto: tu canción. En la última semana llevás todo el trabajo a la frase con el agudo que hoy no te sale.{' '}
