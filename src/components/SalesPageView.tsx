@@ -88,10 +88,6 @@ const INCLUYE: { titulo: string; texto: string }[] = [
     texto: 'Armada por vos, para el Día 22 en adelante.',
   },
   {
-    titulo: 'Invitación al taller en vivo de los miércoles',
-    texto: 'Mientras dure tu programa, si te gusta practicar acompañado. No es obligatorio, y no perdés ninguna corrección si no vas.',
-  },
-  {
     titulo: 'Acceso para siempre',
     texto: 'Se descarga y es tuyo.',
   },
@@ -459,9 +455,6 @@ export default function SalesPageView() {
             </p>
             <p>
               <strong className="text-white">Y te contesto a vos, en privado, por WhatsApp.</strong> Qué escucho en tu voz, qué corregiría, y con qué ejercicio del programa. No tenés que reservarte una hora ni coincidir con nadie: mandás tu audio cuando te toque, y te respondo yo.
-            </p>
-            <p>
-              Además, todos los miércoles doy un taller en vivo y gratuito, y estás invitado mientras dure tu programa. <strong className="text-white">No hace falta que vengas</strong> —tus tres correcciones te llegan igual—, pero si venís, escuchar cómo corrijo la voz de otra persona enseña muchísimo: casi siempre le pasa lo mismo que a vos.
             </p>
           </div>
         </div>
