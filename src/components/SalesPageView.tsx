@@ -620,8 +620,15 @@ export default function SalesPageView() {
         </div>
       </section>
 
-      {/* Bloque 6 — Quién soy: el mismo bloque que la portada (Gunnar, 23/12) */}
-      <BioMireille id="quien-soy" />
+      {/* Bloque 6 — Quién soy: el bloque de la portada, con el texto en primera persona (Gunnar, 23/12) */}
+      <BioMireille id="quien-soy">
+        <p>
+          Soy Mireille Hoffmann. Como cantante, llevo más de veinte años en escenarios de Francia y Latinoamérica. Paralelamente, soy vocal coach certificada en <em>Chant Voix &amp; Corps</em>, en París.
+        </p>
+        <p>
+          Trabajo con cantantes y con gente que usa la voz para vivir. Lo que vas a encontrar acá no lo saqué de un libro: es lo que hago todas las semanas con mis alumnos, ordenado para que puedas hacerlo solo.
+        </p>
+      </BioMireille>
 
       {/* Bloque 7 — El precio */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-high">

@@ -2,7 +2,8 @@ import React from 'react';
 import { Award, Brain, Music, Sparkles } from 'lucide-react';
 
 // Quién es Mireille: el mismo bloque en la portada y en la página de venta (Gunnar, 23/12).
-export default function BioMireille({ id }: { id: string }) {
+// `children` reemplaza el párrafo: la venta lo pasa en primera persona, la portada usa el de acá.
+export default function BioMireille({ id, children }: { id: string; children?: React.ReactNode }) {
   return (
       <section id={id} className="py-20 md:py-32 bg-surface-container-low w-full">
         <div className="max-w-7xl mx-auto px-6 md:px-16">
@@ -33,9 +34,13 @@ export default function BioMireille({ id }: { id: string }) {
               </h2>
               <div className="w-16 h-1 bg-secondary mb-8"></div>
               
-              <p className="font-serif text-lg text-on-surface-variant leading-relaxed mb-8">
-                Con más de 20 años de experiencia escénica y una certificación internacional en <strong className="text-primary font-semibold">"Chant Voix & Corps"</strong>, Mireille propone un enfoque multidisciplinario que trasciende lo convencional. Su formación integra las artes escénicas con la disciplina del yoga, creando un puente único entre la fisiología del sonido y la conciencia corporal.
-              </p>
+              <div className="space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed mb-8">
+                {children ?? (
+                  <p>
+                    Con más de 20 años de experiencia escénica y una certificación internacional en <strong className="text-primary font-semibold">"Chant Voix & Corps"</strong>, Mireille propone un enfoque multidisciplinario que trasciende lo convencional. Su formación integra las artes escénicas con la disciplina del yoga, creando un puente único entre la fisiología del sonido y la conciencia corporal.
+                  </p>
+                )}
+              </div>
 
               {/* Bio Pillars */}
               <div className="space-y-6 w-full">
