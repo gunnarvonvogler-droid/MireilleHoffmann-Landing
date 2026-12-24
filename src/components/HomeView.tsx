@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Check, Star, ChevronDown, Award, Sparkles, Brain, ArrowUpRight, HelpCircle, Music, Gift, ArrowRight } from 'lucide-react';
+import { Check, Star, ChevronDown, ArrowUpRight, HelpCircle, Gift, ArrowRight } from 'lucide-react';
 import { ScreenType } from '../types';
 import TallerSeccion from './TallerSeccion';
+import BioMireille from './BioMireille';
 import { promoNavidadActiva, PrecioPromo } from './SalesPageView';
 
 interface HomeViewProps {
@@ -42,7 +43,7 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="group lg:col-span-12 w-full rounded-2xl bg-secondary text-white px-6 py-5 sm:px-8 sm:py-7 text-left shadow-xl hover:shadow-2xl hover:bg-secondary/95 transition-all cursor-pointer lg:flex lg:items-center lg:gap-10"
+              className="group order-0 lg:col-span-12 w-full rounded-2xl bg-secondary text-white px-6 py-5 sm:px-8 sm:py-7 text-left shadow-xl hover:shadow-2xl hover:bg-secondary/95 transition-all cursor-pointer lg:flex lg:items-center lg:gap-10"
             >
               <span className="block lg:shrink-0">
                 <span className="flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.2em] text-white/85 mb-2">
@@ -60,7 +61,7 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
               </span>
             </motion.button>
           )}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
+          <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col items-start text-left">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -113,117 +114,25 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
           </div>
 
           {/* Hero Portrait */}
-          <div className="lg:col-span-5 hidden lg:flex items-center justify-center relative">
-            <div className="relative w-full aspect-[4/5] max-w-md">
+          <div className="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center relative">
+            <div className="relative w-full aspect-[56/59] sm:aspect-[4/5] max-w-md">
               <div className="absolute -inset-4 bg-secondary/5 rounded-xl blur-2xl"></div>
               <div className="absolute inset-0 border border-outline-variant/20 rounded-xl transform translate-x-3 translate-y-3"></div>
-              <div
-                className="relative w-full h-full bg-cover bg-center rounded-xl vocal-shadow grayscale hover:grayscale-0 transition-all duration-700 border border-surface-variant"
-                style={{
-                  backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMubPc7jM_f632jKvDW_fw6__sxjvI4lS2b73eLZpSA0jhJ33mgFWia-6YfrzJM2l_POydMl8m1C62Emenoz3JLYojmSwkGGnX5ENrpTk9joKAPs8Cs-KiubwDFyw-OWLthxBDRr_WgFPr8-Tz9TIwY3k9LfGSi0mscVx7PyzD8xn7o2pQjcURX_f4guyiNOJxfBLkOE2cGB2edzB_ik_Q9bYdvlMRECVW19uIWcPfztkkifipDr6rpNROTRK8IPMsxs8FeHh69owdmQ")`,
-                }}
-                referrerPolicy="no-referrer"
-              ></div>
+              <picture>
+                <source media="(max-width: 639px)" srcSet="/portada/mimi-cantando-celular.jpg" />
+                <img
+                  src="/portada/mimi-cantando.jpg"
+                  alt="Mireille Hoffmann cantando en vivo"
+                  className="relative w-full h-full object-cover rounded-xl vocal-shadow border border-surface-variant"
+                />
+              </picture>
             </div>
           </div>
         </div>
       </section>
 
       {/* Bio Section */}
-      <section id="filosofia-bio" className="py-20 md:py-32 bg-surface-container-low w-full">
-        <div className="max-w-7xl mx-auto px-6 md:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-            {/* Bio Portrait left */}
-            <div className="lg:col-span-5 relative order-2 lg:order-1">
-              <div className="relative aspect-[4/5] w-full rounded-xl vocal-shadow overflow-hidden border border-surface-variant">
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYjt7VSErXYEE0UtwgVP0An7-n5kc-Rg9pp2L0SbuSWZSRm6KeTpp77z1UFr_-bkopGi7dl6K4fBCvtbNyjhwmIKK40tCW50FlLk9BwIzecuvBLGUj9xAw9PtfJsFNPcXGrykTzwDihhPEKOuQxIe1CChKOt28ZgKJrClt5OUh8GJsqcSBRhIoxHop-qwMMBG4hYnlGGNls9AIw9vtgdnzmOV4AepuWiVRtPG6tTHWcQqVGb2hyp9Wl7OgkhV9txptjnYQLHf-JAwglg"
-                  alt="Mireille Hoffmann during a session"
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="absolute -bottom-6 right-4 lg:-right-6 bg-white p-6 md:p-8 rounded-xl vocal-shadow max-w-[260px] border border-outline-variant/30">
-                <p className="font-display text-primary text-5xl md:text-6xl font-bold leading-none mb-1">20+</p>
-                <p className="font-sans text-xs text-on-surface-variant uppercase tracking-widest font-bold leading-relaxed">
-                  Años de Trayectoria en Francia y Bolivia
-                </p>
-              </div>
-            </div>
-
-            {/* Bio content right */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left order-1 lg:order-2">
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
-                Mireille Hoffmann
-              </h2>
-              <div className="w-16 h-1 bg-secondary mb-8"></div>
-              
-              <p className="font-serif text-lg text-on-surface-variant leading-relaxed mb-8">
-                Con más de 20 años de experiencia escénica y una certificación internacional en <strong className="text-primary font-semibold">"Chant Voix & Corps"</strong>, Mireille propone un enfoque multidisciplinario que trasciende lo convencional. Su formación integra las artes escénicas con la disciplina del yoga, creando un puente único entre la fisiología del sonido y la conciencia corporal.
-              </p>
-
-              {/* Bio Pillars */}
-              <div className="space-y-6 w-full">
-                <div className="flex items-start gap-5 group">
-                  <div className="w-10 h-10 shrink-0 rounded-full bg-primary/5 flex items-center justify-center text-secondary group-hover:bg-secondary/10 transition-colors">
-                    <Award size={20} className="stroke-[2px]" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif font-bold text-base text-primary mb-1">
-                      Certificada Chant Voix & Corps en Paris/Francia
-                    </h3>
-                    <p className="font-serif text-sm text-on-surface-variant">
-                      Pedagogía de la voz integrando cuerpo, movimiento y bienestar.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-5 group">
-                  <div className="w-10 h-10 shrink-0 rounded-full bg-primary/5 flex items-center justify-center text-secondary group-hover:bg-secondary/10 transition-colors">
-                    <Brain size={20} className="stroke-[2px]" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif font-bold text-base text-primary mb-1">
-                      Instructor Certificado de Yoga
-                    </h3>
-                    <p className="font-serif text-sm text-on-surface-variant">
-                      Alineación del cuerpo, control de la respiración y reducción del estrés.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-5 group">
-                  <div className="w-10 h-10 shrink-0 rounded-full bg-primary/5 flex items-center justify-center text-secondary group-hover:bg-secondary/10 transition-colors">
-                    <Sparkles size={20} className="stroke-[2px]" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif font-bold text-base text-primary mb-1">
-                      Enfoque en neurofisiología del aprendizaje sensorimotor
-                    </h3>
-                    <p className="font-serif text-sm text-on-surface-variant">
-                      Cómo reacciona el cerebro para fijar hábitos vocales estables y sin esfuerzo.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-5 group">
-                  <div className="w-10 h-10 shrink-0 rounded-full bg-primary/5 flex items-center justify-center text-secondary group-hover:bg-secondary/10 transition-colors">
-                    <Music size={20} className="stroke-[2px]" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif font-bold text-base text-primary mb-1">
-                      Metodología inspirada en la CVT de Elena Hurstel
-                    </h3>
-                    <p className="font-serif text-sm text-on-surface-variant">
-                      Complete Vocal Technique orientada a una pedagogía sana, precisa y moderna.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <BioMireille id="filosofia-bio" />
 
       {/* Método 3C Section */}
       <section id="metodologia" className="py-20 md:py-32 bg-surface w-full border-b border-outline-variant/10">

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import BioMireille from './BioMireille';
 import { ArrowRight, Check, Gift, ShieldCheck, Star, X } from 'lucide-react';
 
 // Pagina de venta de "Tu agudo en 21 dias" ($37). Decidido el 2026-09-12 (opcion A):
@@ -39,7 +40,7 @@ const TESTIMONIOS = [
 
 // Muestra del material: páginas reales de los PDF del producto (Gunnar, 18/12).
 const MUESTRAS = [
-  { src: '/programa/muestra-portada.jpg', alt: 'Portada del programa Tu agudo en 21 días', pie: 'El programa: 32 páginas' },
+  { src: '/programa/muestra-portada.jpg', alt: 'Portada del programa Tu agudo en 21 días', pie: 'El programa: 31 páginas' },
   { src: '/programa/muestra-dia-3.jpg', alt: 'Página del Día 3 del programa: Despertá y controlá tu barriga', pie: 'Un día: el objetivo, el porqué y los ejercicios' },
   { src: '/programa/muestra-cuaderno.jpg', alt: 'Página del cuaderno de práctica: el mapa del cuerpo', pie: 'El cuaderno: 12 páginas para escribir encima' },
 ];
@@ -69,7 +70,7 @@ const SEMANAS = [
 const INCLUYE: { titulo: string; texto: string }[] = [
   {
     titulo: 'El programa de 21 días',
-    texto: '32 páginas, 2 o 3 ejercicios por día con el porqué de cada uno y espacio para anotar lo que sentiste. No es una lista de tips: es un orden.',
+    texto: '31 páginas, 2 o 3 ejercicios por día con el porqué de cada uno y espacio para anotar lo que sentiste. No es una lista de tips: es un orden.',
   },
   {
     titulo: 'El cuaderno de práctica',
@@ -141,7 +142,7 @@ function BotonCompra({
 }
 
 // Promo de Navidad 2026, aprobada por Gunnar el 21/11: $37 + sesion individual de 1 h de regalo
-// (valor $55) por comprar antes del 25/12, usable hasta el 1/04/2027. La franja se apaga sola
+// (valor $55) por comprar hasta el 25/12, usable hasta el 1/04/2027. La franja se apaga sola
 // al terminar el 25/12 en hora de El Salvador (UTC-6). Vault: "Promo de Navidad 2026 - plan de venta".
 const FIN_PROMO_NAVIDAD = Date.parse('2026-12-26T00:00:00-06:00');
 export function promoNavidadActiva(ahora: number = Date.now()) {
@@ -224,7 +225,7 @@ function PromoNavidad() {
       </div>
       <div className="mt-4 md:mt-0 md:border-l md:border-white/25 md:pl-10 space-y-5">
         <p className="font-serif text-sm sm:text-base md:text-lg text-white/90 leading-relaxed">
-          Si entrás antes del 25, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
+          Si entrás hasta el 25 de diciembre, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
         </p>
         <div className="md:flex md:justify-start">
           <BotonCompra claro compacto label="Quiero mi promo — $37" ubicacion="promo" />
@@ -291,7 +292,7 @@ function RecordatorioPromo({ claro = false }: { claro?: boolean }) {
   if (!promoNavidadActiva()) return null;
   return (
     <p className={`font-sans text-xs font-bold uppercase tracking-widest text-center flex items-center gap-1.5 ${claro ? 'text-white' : 'text-secondary'}`}>
-      <Gift size={13} /> + 1 h conmigo de regalo si entrás antes del 25/12
+      <Gift size={13} /> + 1 h conmigo de regalo si entrás hasta el 25/12
     </p>
   );
 }
@@ -328,7 +329,7 @@ export default function SalesPageView() {
               transition={{ delay: 0.2 }}
               className="font-serif text-lg text-on-surface-variant leading-relaxed mb-10 max-w-xl mx-auto md:mx-0"
             >
-              Son 21 días, unos diez minutos por día, con tu propia canción. Y no practicás a ciegas: tres veces me mandás un audio por WhatsApp, lo escucho yo y te digo qué le pasa a tu voz.
+              Son 21 días, diez a quince minutos por día, con tu propia canción. Y no practicás a ciegas: tres veces me mandás un audio por WhatsApp, lo escucho yo y te digo qué le pasa a tu voz.
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="md:items-start flex md:block justify-center">
               <div className="md:inline-block">
@@ -342,11 +343,14 @@ export default function SalesPageView() {
             transition={{ delay: 0.2 }}
             className="md:col-span-5"
           >
-            <img
-              src="/programa/mimi-retrato.jpg"
-              alt="Mireille Hoffmann, cantante y vocal coach"
-              className="w-full max-w-sm mx-auto rounded-2xl vocal-shadow object-cover aspect-[4/5]"
-            />
+            <picture>
+              <source media="(max-width: 639px)" srcSet="/portada/mimi-cantando-celular.jpg" />
+              <img
+                src="/portada/mimi-cantando.jpg"
+                alt="Mireille Hoffmann cantando en vivo"
+                className="w-full max-w-sm mx-auto rounded-2xl vocal-shadow object-cover aspect-[56/59] sm:aspect-[4/5]"
+              />
+            </picture>
           </motion.div>
         </div>
       </section>
@@ -479,7 +483,7 @@ export default function SalesPageView() {
           </div>
           <div className="max-w-xl mx-auto space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
             <p>
-              Veintiún días. Diez minutos por día. El programa son 32 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
+              Veintiún días. Diez a quince minutos por día. El programa son 31 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
             </p>
             <p>
               Y el orden termina en un lugar concreto: tu canción. En la última semana llevás todo el trabajo a la frase con el agudo que hoy no te sale.{' '}
@@ -527,7 +531,7 @@ export default function SalesPageView() {
                   <Gift size={15} />
                 </span>
                 <p className="font-serif text-base text-white/90 leading-relaxed">
-                  <strong className="text-white">Regalo de Navidad: una sesión individual de una hora conmigo</strong> — en línea, en vivo, solo vos y yo. Vale US$55 y te la regalo si entrás antes del 25 de diciembre. La usás cuando quieras hasta el 1 de abril.
+                  <strong className="text-white">Regalo de Navidad: una sesión individual de una hora conmigo</strong> — en línea, en vivo, solo vos y yo. Vale US$55 y te la regalo si entrás hasta el 25 de diciembre. La usás cuando quieras hasta el 1 de abril.
                 </p>
               </li>
             )}
@@ -609,27 +613,22 @@ export default function SalesPageView() {
                 Buscás un curso completo de canto desde cero. Esto resuelve un problema, los agudos, y lo resuelve bien; no te enseña a cantar de arriba a abajo. Tampoco son clases semanales conmigo: te escucho y te corrijo tres veces por audio, y el resto lo hacés vos, con el programa y mis audios.
               </p>
               <p>
-                Querés resultados sin practicar. Son diez minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
+                Querés resultados sin practicar. Son diez a quince minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Bloque 6 — Quién soy */}
-      <section className="py-16 md:py-24 px-6">
-        <div className="max-w-xl mx-auto text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-6">Quién soy</h2>
-          <div className="space-y-4 font-serif text-lg text-on-surface-variant leading-relaxed">
-            <p>
-              Soy Mireille Hoffmann. Como cantante, llevo más de veinte años en escenarios de Francia y Latinoamérica. Paralelamente, soy vocal coach certificada en <em>Chant Voix &amp; Corps</em>, en París.
-            </p>
-            <p>
-              Trabajo con cantantes y con gente que usa la voz para vivir. Lo que vas a encontrar acá no lo saqué de un libro: es lo que hago todas las semanas con mis alumnos, ordenado para que puedas hacerlo solo.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Bloque 6 — Quién soy: el bloque de la portada, con el texto en primera persona (Gunnar, 23/12) */}
+      <BioMireille id="quien-soy">
+        <p>
+          Soy Mireille Hoffmann. Como cantante, llevo más de veinte años en escenarios de Francia y Latinoamérica. Paralelamente, soy vocal coach certificada en <em>Chant Voix &amp; Corps</em>, en París.
+        </p>
+        <p>
+          Trabajo con cantantes y con gente que usa la voz para vivir. Lo que vas a encontrar acá no lo saqué de un libro: es lo que hago todas las semanas con mis alumnos, ordenado para que puedas hacerlo solo.
+        </p>
+      </BioMireille>
 
       {/* Bloque 7 — El precio */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-high">
@@ -639,7 +638,7 @@ export default function SalesPageView() {
             <>
               <div className="flex justify-center mb-2"><PrecioPromo grande /></div>
               <p className="font-serif text-base text-on-surface-variant mb-6">
-                pago único · <strong className="text-secondary">incluye tu sesión de una hora conmigo de regalo</strong> si entrás antes del 25 de diciembre
+                pago único · <strong className="text-secondary">incluye tu sesión de una hora conmigo de regalo</strong> si entrás hasta el 25 de diciembre
               </p>
             </>
           ) : (
@@ -669,7 +668,7 @@ export default function SalesPageView() {
           </p>
           {promoNavidadActiva() && (
             <p className="font-serif text-lg text-white mb-6">
-              Y si entrás antes del 25 de diciembre, la primera vez que me escuchás en vivo es en tu sesión de regalo.
+              Y si entrás hasta el 25 de diciembre, la primera vez que me escuchás en vivo es en tu sesión de regalo.
             </p>
           )}
           <BotonCompra claro ubicacion="cierre" />
