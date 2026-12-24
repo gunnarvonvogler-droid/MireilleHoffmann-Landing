@@ -64,7 +64,7 @@ export default function BioMireille({ id, children }: { id: string; children?: R
                   </div>
                   <div>
                     <h3 className="font-serif font-bold text-base text-primary mb-1">
-                      Instructor Certificado de Yoga
+                      Instructora certificada de yoga
                     </h3>
                     <p className="font-serif text-sm text-on-surface-variant">
                       Alineación del cuerpo, control de la respiración y reducción del estrés.
@@ -92,10 +92,10 @@ export default function BioMireille({ id, children }: { id: string; children?: R
                   </div>
                   <div>
                     <h3 className="font-serif font-bold text-base text-primary mb-1">
-                      Metodología inspirada en la CVT de Elena Hurstel
+                      Metodología inspirada en la CVT (Complete Vocal Technique)
                     </h3>
                     <p className="font-serif text-sm text-on-surface-variant">
-                      Complete Vocal Technique orientada a una pedagogía sana, precisa y moderna.
+                      Orientada a una pedagogía sana, precisa y moderna.
                     </p>
                   </div>
                 </div>
