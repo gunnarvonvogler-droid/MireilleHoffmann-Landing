@@ -297,6 +297,12 @@ function RecordatorioPromo({ claro = false }: { claro?: boolean }) {
   );
 }
 
+// Un video a la vez: al darle play a uno se pausan los otros.
+function pausarLosOtros(e: React.SyntheticEvent<HTMLVideoElement>) {
+  const actual = e.currentTarget;
+  document.querySelectorAll('video').forEach((v) => v !== actual && v.pause());
+}
+
 export default function SalesPageView() {
   useEffect(() => {
     window.fbq?.('track', 'ViewContent', { value: 37, currency: 'USD', content_name: 'Tu agudo en 21 días' });
@@ -355,6 +361,29 @@ export default function SalesPageView() {
         </div>
       </section>
 
+      {/* Video de presentación — Mimi cuenta el programa (24/12) */}
+      <section className="pb-16 md:pb-24 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-8 text-center">Te cuento cómo funciona</h2>
+          <video
+            src="/programa/presentacion.mp4"
+            poster="/programa/presentacion.jpg"
+            controls
+            playsInline
+            preload="none"
+            aria-label="Mireille Hoffmann presenta el programa Tu agudo en 21 días"
+            onPlay={pausarLosOtros}
+            className="w-full rounded-2xl vocal-shadow bg-primary aspect-video object-cover"
+          />
+          {/* Mimi cierra con «Empieza aquí abajo»: el botón va justo debajo. */}
+          <div className="mt-8 flex justify-center text-center">
+            <div>
+              <BotonCompra ubicacion="video" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Clips — Mimi enseñando */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-low">
         <div className="max-w-5xl mx-auto">
@@ -372,11 +401,7 @@ export default function SalesPageView() {
                   playsInline
                   preload="none"
                   aria-label={`Mireille Hoffmann enseña: ${c.titulo}`}
-                  // Un clip a la vez: al darle play a uno se pausan los otros.
-                  onPlay={(e) => {
-                    const actual = e.currentTarget;
-                    document.querySelectorAll('video').forEach((v) => v !== actual && v.pause());
-                  }}
+                  onPlay={pausarLosOtros}
                   className="w-full rounded-xl vocal-shadow bg-primary aspect-[9/16] object-cover"
                 />
                 <figcaption className="text-center mt-3">
