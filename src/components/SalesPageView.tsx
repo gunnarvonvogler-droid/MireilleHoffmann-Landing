@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import BioMireille from './BioMireille';
 import { ArrowRight, Check, Gift, ShieldCheck, Star, X } from 'lucide-react';
+import { conOrigen } from '../lib/origenAnuncio';
 
 // Pagina de venta de "Tu agudo en 21 dias" ($37). Decidido el 2026-09-12 (opcion A):
 // la venta vive en la web, en la misma marca que la guia gratis, y solo el pago sale
@@ -121,7 +122,7 @@ function BotonCompra({
   return (
     <div className="flex flex-col items-center gap-3" data-boton-compra>
       <a
-        href={CHECKOUT_URL}
+        href={conOrigen(CHECKOUT_URL)}
         onClick={() => registrarClic(ubicacion)}
         className={`w-full sm:w-auto font-sans text-xs uppercase tracking-widest font-bold py-4 px-10 rounded-xl flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-md ${
           claro ? 'bg-white text-primary hover:bg-surface' : 'bg-secondary hover:bg-secondary/90 text-white'
@@ -276,7 +277,7 @@ function BarraCompraMovil() {
         </p>
       </div>
       <a
-        href={CHECKOUT_URL}
+        href={conOrigen(CHECKOUT_URL)}
         onClick={() => registrarClic('barra')}
         tabIndex={visible ? 0 : -1}
         className="shrink-0 bg-secondary hover:bg-secondary/90 text-primary font-sans text-xs uppercase tracking-widest font-bold py-3.5 px-5 rounded-xl flex items-center gap-2"
