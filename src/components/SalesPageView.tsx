@@ -56,7 +56,7 @@ const CLIPS = [
 const SEMANAS = [
   {
     nombre: 'Semana 1 · Sentir',
-    texto: 'Descubrir dónde está la fuerza que estás poniendo. No podés soltar algo que no sabés que estás agarrando.',
+    texto: 'Descubrir dónde está la fuerza que estás poniendo. No puedes soltar algo que no sabes que estás agarrando.',
   },
   {
     nombre: 'Semana 2 · Liberar',
@@ -75,7 +75,7 @@ const INCLUYE: { titulo: string; texto: string }[] = [
   },
   {
     titulo: 'El cuaderno de práctica',
-    texto: '12 páginas para imprimir y escribir encima: los esquemas del cuerpo, tu diario de los 21 días, la hoja de observaciones y el sitio donde armás tu propia rutina.',
+    texto: '12 páginas para imprimir y escribir encima: los esquemas del cuerpo, tu diario de los 21 días, la hoja de observaciones y el sitio donde armas tu propia rutina.',
   },
   {
     titulo: 'Mi voz haciendo los ejercicios',
@@ -83,11 +83,11 @@ const INCLUYE: { titulo: string; texto: string }[] = [
   },
   {
     titulo: 'Tres correcciones de tu voz, hechas por mí',
-    texto: 'Me mandás un audio por WhatsApp y te contesto yo, con tu voz puesta. Sin agendar nada y sin esperar a ningún día de la semana. Es lo único acá que un PDF no te puede dar.',
+    texto: 'Me mandas un audio por WhatsApp y te contesto yo, con tu voz puesta. Sin agendar nada y sin esperar a ningún día de la semana. Es lo único acá que un PDF no te puede dar.',
   },
   {
     titulo: 'Tu rutina de mantenimiento de 10 minutos',
-    texto: 'Armada por vos, para el Día 22 en adelante.',
+    texto: 'Armada por ti, para el Día 22 en adelante.',
   },
   {
     titulo: 'Acceso para siempre',
@@ -155,7 +155,7 @@ export function promoNavidadActiva(ahora: number = Date.now()) {
 export function PrecioPromo({ claro = false, grande = false }: { claro?: boolean; grande?: boolean }) {
   return (
     <span className="flex items-baseline gap-3 flex-wrap">
-      <span className={`font-sans text-xs font-bold uppercase tracking-widest ${claro ? 'text-white/85' : 'text-on-surface-variant'}`}>Pagás solo</span>
+      <span className={`font-sans text-xs font-bold uppercase tracking-widest ${claro ? 'text-white/85' : 'text-on-surface-variant'}`}>Pagas solo</span>
       <span className={`font-display font-bold leading-none ${grande ? 'text-6xl md:text-7xl' : 'text-5xl'} ${claro ? 'text-white' : 'text-primary'}`}>US$37</span>
       <span className={`font-display text-2xl md:text-3xl font-semibold line-through decoration-2 ${claro ? 'text-white/70' : 'text-on-surface-variant'}`}>US$92</span>
     </span>
@@ -226,7 +226,7 @@ function PromoNavidad() {
       </div>
       <div className="mt-4 md:mt-0 md:border-l md:border-white/25 md:pl-10 space-y-5">
         <p className="font-serif text-sm sm:text-base md:text-lg text-white/90 leading-relaxed">
-          Si entrás hasta el 25 de diciembre, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usás cuando quieras hasta el 1 de abril.
+          Si entras hasta el 25 de diciembre, te regalo <strong className="text-white">una sesión individual de una hora conmigo</strong>, en línea (vale US$55). La usas cuando quieras hasta el 1 de abril.
         </p>
         <div className="md:flex md:justify-start">
           <BotonCompra claro compacto label="Quiero mi promo — $37" ubicacion="promo" />
@@ -293,7 +293,7 @@ function RecordatorioPromo({ claro = false }: { claro?: boolean }) {
   if (!promoNavidadActiva()) return null;
   return (
     <p className={`font-sans text-xs font-bold uppercase tracking-widest text-center flex items-center gap-1.5 ${claro ? 'text-white' : 'text-secondary'}`}>
-      <Gift size={13} /> + 1 h conmigo de regalo si entrás hasta el 25/12
+      <Gift size={13} /> + 1 h conmigo de regalo si entras hasta el 25/12
     </p>
   );
 }
@@ -328,7 +328,7 @@ export default function SalesPageView() {
               transition={{ delay: 0.1 }}
               className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-primary leading-[1.05] mb-6"
             >
-              Imaginá llegar al agudo de tu canción sin que te arda la garganta.
+              Imagina llegar al agudo de tu canción sin que te arda la garganta.
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 15 }}
@@ -336,7 +336,7 @@ export default function SalesPageView() {
               transition={{ delay: 0.2 }}
               className="font-serif text-lg text-on-surface-variant leading-relaxed mb-10 max-w-xl mx-auto md:mx-0"
             >
-              Son 21 días, diez a quince minutos por día, con tu propia canción. Y no practicás a ciegas: tres veces me mandás un audio por WhatsApp, lo escucho yo y te digo qué le pasa a tu voz.
+              Son 21 días, diez a quince minutos por día, con tu propia canción. Y no practicas a ciegas: tres veces me mandas un audio por WhatsApp, lo escucho yo y te digo qué le pasa a tu voz.
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="md:items-start flex md:block justify-center">
               <div className="md:inline-block">
@@ -388,7 +388,7 @@ export default function SalesPageView() {
       {/* Clips — Mimi enseñando */}
       <section className="py-16 md:py-24 px-6 bg-surface-container-low">
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4 text-center">Probá ahora cómo enseño</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4 text-center">Prueba ahora cómo enseño</h2>
           <p className="font-serif text-lg text-on-surface-variant text-center max-w-xl mx-auto mb-10">
             Tres ideas cortas para probar en tu casa, con tu voz.
           </p>
@@ -412,7 +412,7 @@ export default function SalesPageView() {
               </figure>
             ))}
           </div>
-          <p className="md:hidden font-sans text-xs uppercase tracking-widest text-on-surface-variant text-center mt-4">Deslizá para ver los tres →</p>
+          <p className="md:hidden font-sans text-xs uppercase tracking-widest text-on-surface-variant text-center mt-4">Desliza para ver los tres →</p>
         </div>
       </section>
 
@@ -465,7 +465,7 @@ export default function SalesPageView() {
             ))}
           </ul>
           <p className="font-serif text-lg text-primary font-semibold mb-4">
-            Las cinco son la misma pregunta. Y ninguna se contesta con "practicá más".
+            Las cinco son la misma pregunta. Y ninguna se contesta con "practica más".
           </p>
           <p className="font-serif text-lg text-on-surface-variant leading-relaxed">
             Tampoco se contesta con otro video ni con otra hoja de ejercicios. El mismo «me arde» puede venir de lugares muy distintos, y leyéndote no puedo saber de dónde viene el tuyo.{' '}
@@ -481,10 +481,10 @@ export default function SalesPageView() {
           <div className="space-y-5 font-serif text-lg leading-relaxed text-white/85">
             <p>Esta es la parte que ningún PDF puede darte, y es la razón por la que esto no es solo un PDF.</p>
             <p>
-              <strong className="text-white">Tres veces durante el programa me mandás un audio tuyo, y yo lo escucho.</strong> Tu voz, y yo. No un formulario ni una respuesta automática.
+              <strong className="text-white">Tres veces durante el programa me mandas un audio tuyo, y yo lo escucho.</strong> Tu voz, y yo. No un formulario ni una respuesta automática.
             </p>
             <p>
-              <strong className="text-white">Y te contesto a vos, en privado, por WhatsApp.</strong> Qué escucho en tu voz, qué corregiría, y con qué ejercicio del programa. No tenés que reservarte una hora ni coincidir con nadie: mandás tu audio cuando te toque, y te respondo yo.
+              <strong className="text-white">Y te contesto a ti, en privado, por WhatsApp.</strong> Qué escucho en tu voz, qué corregiría, y con qué ejercicio del programa. No tienes que reservarte una hora ni coincidir con nadie: mandas tu audio cuando te toque, y te respondo yo.
             </p>
           </div>
         </div>
@@ -512,8 +512,8 @@ export default function SalesPageView() {
               Veintiún días. Diez a quince minutos por día. El programa son 31 páginas, 2 o 3 ejercicios por día con el porqué de cada uno, y viene con un cuaderno aparte de 12 para imprimir y escribir encima.
             </p>
             <p>
-              Y el orden termina en un lugar concreto: tu canción. En la última semana llevás todo el trabajo a la frase con el agudo que hoy no te sale.{' '}
-              <strong className="text-primary">Y ahí no dependés solo de lo que sentís:</strong> cuando me mandás tu audio, te digo yo qué escucho y con qué ejercicio del programa se trabaja.
+              Y el orden termina en un lugar concreto: tu canción. En la última semana llevas todo el trabajo a la frase con el agudo que hoy no te sale.{' '}
+              <strong className="text-primary">Y ahí no dependes solo de lo que sientes:</strong> cuando me mandas tu audio, te digo yo qué escucho y con qué ejercicio del programa se trabaja.
             </p>
           </div>
         </div>
@@ -542,14 +542,14 @@ export default function SalesPageView() {
               </figure>
             ))}
           </div>
-          <p className="md:hidden font-sans text-xs uppercase tracking-widest text-on-surface-variant text-center mt-4">Deslizá para ver las tres →</p>
+          <p className="md:hidden font-sans text-xs uppercase tracking-widest text-on-surface-variant text-center mt-4">Desliza para ver las tres →</p>
         </div>
       </section>
 
-      {/* Bloque 4 — Qué te llevás */}
+      {/* Bloque 4 — Qué te llevas */}
       <section className="py-16 md:py-24 px-6">
         <div className="max-w-2xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-10 text-center">Qué te llevás</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-10 text-center">Qué te llevas</h2>
           <ul className="space-y-4 mb-12">
             {promoNavidadActiva() && (
               <li className="flex gap-4 items-start bg-secondary text-white rounded-xl p-5 shadow-lg">
@@ -557,7 +557,7 @@ export default function SalesPageView() {
                   <Gift size={15} />
                 </span>
                 <p className="font-serif text-base text-white/90 leading-relaxed">
-                  <strong className="text-white">Regalo de Navidad: una sesión individual de una hora conmigo</strong> — en línea, en vivo, solo vos y yo. Vale US$55 y te la regalo si entrás hasta el 25 de diciembre. La usás cuando quieras hasta el 1 de abril.
+                  <strong className="text-white">Regalo de Navidad: una sesión individual de una hora conmigo</strong> — en línea, en vivo, solo tú y yo. Vale US$55 y te la regalo si entras hasta el 25 de diciembre. La usas cuando quieras hasta el 1 de abril.
                 </p>
               </li>
             )}
@@ -576,7 +576,7 @@ export default function SalesPageView() {
           {promoNavidadActiva() && (
             <div className="mb-12 rounded-2xl border-2 border-secondary bg-surface-container-lowest p-6 md:p-8">
               <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-5 flex items-center gap-2">
-                <Gift size={14} /> Lo que te llevás con la promo de Navidad
+                <Gift size={14} /> Lo que te llevas con la promo de Navidad
               </p>
               <div className="space-y-2 font-serif text-base text-on-surface-variant">
                 <p className="flex justify-between gap-4"><span>Tu agudo en 21 días</span><span>US$37</span></p>
@@ -585,10 +585,10 @@ export default function SalesPageView() {
               </div>
               <div className="mt-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <div>
-                  <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-primary mb-1">Hasta el 25 de diciembre pagás</p>
+                  <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-primary mb-1">Hasta el 25 de diciembre pagas</p>
                   <p className="font-display text-5xl font-bold text-secondary leading-none">US$37</p>
                 </div>
-                <p className="font-serif text-sm text-on-surface-variant max-w-[16rem]">Te ahorrás US$55: la sesión va de regalo.</p>
+                <p className="font-serif text-sm text-on-surface-variant max-w-[16rem]">Te ahorras US$55: la sesión va de regalo.</p>
               </div>
               <div className="mt-7"><BotonCompra label="Quiero mi promo de Navidad — $37" ubicacion="que-te-llevas" /></div>
             </div>
@@ -608,11 +608,11 @@ export default function SalesPageView() {
                 <strong className="text-primary">La Guía de 7 días — Fundamentos de la Técnica Vocal, 10 páginas, va incluida sin costo.</strong>
               </p>
               <p>
-                Te digo por qué, porque no es un gesto simpático. El programa de 21 días se apoya en tres fundamentos —el flujo de aire, el apoyo del transverso y el twang— y te manda a ellos seis veces. Si no los tenés puestos, los agudos se te van a resistir igual y vas a pensar que el método no sirve. Así que en vez de mandarte a conseguirla por tu cuenta, te la doy adentro.
+                Te digo por qué, porque no es un gesto simpático. El programa de 21 días se apoya en tres fundamentos —el flujo de aire, el apoyo del transverso y el twang— y te manda a ellos seis veces. Si no los tienes puestos, los agudos se te van a resistir igual y vas a pensar que el método no sirve. Así que en vez de mandarte a conseguirla por tu cuenta, te la doy adentro.
               </p>
-              <p>Y si ya la hiciste porque te llegó por correo, mejor todavía: arrancás con el terreno preparado.</p>
+              <p>Y si ya la hiciste porque te llegó por correo, mejor todavía: arrancas con el terreno preparado.</p>
               <p>
-                Lo único que ponés vos: una pajita, un vaso de agua, una banda elástica, tu teléfono para grabarte, y una canción tuya con un agudo que hoy no te sale.
+                Lo único que pones tú: una pajita, un vaso de agua, una banda elástica, tu teléfono para grabarte, y una canción tuya con un agudo que hoy no te sale.
               </p>
             </div>
           </div>
@@ -624,22 +624,22 @@ export default function SalesPageView() {
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 md:p-8">
             <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-4 flex items-center gap-2">
-              <Check size={14} className="stroke-[2.5px]" /> Es para vos si
+              <Check size={14} className="stroke-[2.5px]" /> Es para ti si
             </p>
             <p className="font-serif text-base text-on-surface-variant leading-relaxed">
-              Cantás — en tu casa, en la iglesia, en un bar, en una banda — y los agudos te cuestan, te arden, o te dejan la garganta raspada al día siguiente.
+              Cantas — en tu casa, en la iglesia, en un bar, en una banda — y los agudos te cuestan, te arden, o te dejan la garganta raspada al día siguiente.
             </p>
           </div>
           <div className="bg-surface-container-lowest border border-surface-variant rounded-2xl p-7 md:p-8">
             <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4 flex items-center gap-2">
-              <X size={14} className="stroke-[2.5px]" /> No es para vos si
+              <X size={14} className="stroke-[2.5px]" /> No es para ti si
             </p>
             <div className="space-y-4 font-serif text-base text-on-surface-variant leading-relaxed">
               <p>
-                Buscás un curso completo de canto desde cero. Esto resuelve un problema, los agudos, y lo resuelve bien; no te enseña a cantar de arriba a abajo. Tampoco son clases semanales conmigo: te escucho y te corrijo tres veces por audio, y el resto lo hacés vos, con el programa y mis audios.
+                Buscas un curso completo de canto desde cero. Esto resuelve un problema, los agudos, y lo resuelve bien; no te enseña a cantar de arriba a abajo. Tampoco son clases semanales conmigo: te escucho y te corrijo tres veces por audio, y el resto lo haces tú, con el programa y mis audios.
               </p>
               <p>
-                Querés resultados sin practicar. Son diez a quince minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
+                Quieres resultados sin practicar. Son diez a quince minutos por día durante tres semanas. Es poco, pero hay que hacerlo.
               </p>
             </div>
           </div>
@@ -664,7 +664,7 @@ export default function SalesPageView() {
             <>
               <div className="flex justify-center mb-2"><PrecioPromo grande /></div>
               <p className="font-serif text-base text-on-surface-variant mb-6">
-                pago único · <strong className="text-secondary">incluye tu sesión de una hora conmigo de regalo</strong> si entrás hasta el 25 de diciembre
+                pago único · <strong className="text-secondary">incluye tu sesión de una hora conmigo de regalo</strong> si entras hasta el 25 de diciembre
               </p>
             </>
           ) : (
@@ -677,7 +677,7 @@ export default function SalesPageView() {
             Cuesta esto porque hace una sola cosa, los agudos. Pero la hace entera, y con mi corrección adentro.
           </p>
           <p className="font-serif text-base text-on-surface-variant leading-relaxed mb-8">
-            <strong className="text-primary">Y no arriesgás nada.</strong> Si lo hacés durante siete días y sentís que no es para vos, me escribís y te devuelvo el dinero. Sin explicaciones y sin mala cara.
+            <strong className="text-primary">Y no arriesgas nada.</strong> Si lo haces durante siete días y sientes que no es para ti, me escribes y te devuelvo el dinero. Sin explicaciones y sin mala cara.
           </p>
           <BotonCompra ubicacion="precio" />
         </div>
@@ -690,11 +690,11 @@ export default function SalesPageView() {
             Al terminar el Día 21 vas a escuchar dos grabaciones tuyas: la del primer día y la del último. Esa es la única prueba que vale, y es tuya.
           </p>
           <p className="font-display text-2xl md:text-3xl font-bold text-white leading-snug mb-10">
-            Y si el esfuerzo bajó aunque sea un punto, eso se acumula. Dentro de seis meses sos otro cantante.
+            Y si el esfuerzo bajó aunque sea un punto, eso se acumula. Dentro de seis meses eres otro cantante.
           </p>
           {promoNavidadActiva() && (
             <p className="font-serif text-lg text-white mb-6">
-              Y si entrás hasta el 25 de diciembre, la primera vez que me escuchás en vivo es en tu sesión de regalo.
+              Y si entras hasta el 25 de diciembre, la primera vez que me escuchas en vivo es en tu sesión de regalo.
             </p>
           )}
           <BotonCompra claro ubicacion="cierre" />
