@@ -26,29 +26,46 @@ const hashToScreen: Record<string, ScreenType> = {
   '#taller-gratis': 'taller',
 };
 
-const screenFromHash = (): ScreenType => {
+// La página de venta tiene dirección propia desde el 28/12: Google ignora lo que va después del `#`.
+// El enlace viejo (#tu-agudo-en-21-dias) sigue abriendo la misma página: lo usan anuncios y correos.
+const RUTA_VENTA = '/tu-agudo-en-21-dias/';
+
+const screenFromUrl = (): ScreenType => {
   // Meta y otros redirectores pueden pegar parámetros al fragmento
   // (#guia-cantantes?fbclid=…). Nos quedamos solo con la ruta.
   const hash = '#' + window.location.hash.replace(/^#/, '').split(/[?&]/)[0];
-  return hashToScreen[hash] || 'home';
+  if (hashToScreen[hash]) return hashToScreen[hash];
+  return window.location.pathname.startsWith(RUTA_VENTA.slice(0, -1)) ? 'venta-agudos' : 'home';
 };
 
-export default function App() {
+// `inicial` solo la pasa el prerender, que no tiene navegador de donde leer la dirección.
+export default function App({ inicial }: { inicial?: ScreenType }) {
   // El hash se lee al inicializar el estado, no en un efecto posterior. Si no,
   // en una carga directa (#guia-oradores) se monta primero 'home' con opacity 0
   // y el efecto lo cambia al instante: AnimatePresence (mode="wait") encadena la
   // salida de 'home' y la entrada de la pantalla real, ~0.8s en blanco antes de
   // ver nada. Con el estado ya correcto en el primer render, es una sola entrada.
-  const [screen, setScreen] = useState<ScreenType>(screenFromHash);
+  const [screen, setScreen] = useState<ScreenType>(() => inicial ?? screenFromUrl());
   const [selectedPlan, setSelectedPlan] = useState<string>('');
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Sync state with URL hash for a premium SPA experience
   useEffect(() => {
-    const handleHashChange = () => setScreen(screenFromHash());
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    const handleUrlChange = () => setScreen(screenFromUrl());
+    window.addEventListener('hashchange', handleUrlChange);
+    window.addEventListener('popstate', handleUrlChange);
+    return () => {
+      window.removeEventListener('hashchange', handleUrlChange);
+      window.removeEventListener('popstate', handleUrlChange);
+    };
   }, []);
+
+  // Quien llega por el enlace viejo de la venta ve (y comparte) la dirección nueva.
+  useEffect(() => {
+    if (screen === 'venta-agudos' && window.location.pathname !== RUTA_VENTA) {
+      window.history.replaceState(null, '', RUTA_VENTA + window.location.search);
+    }
+  }, [screen]);
 
   // Una pantalla nueva siempre arranca arriba, también cuando se llega por un enlace
   // con hash (el bloque de oferta de la página de gracias lleva a la de venta).
@@ -67,14 +84,10 @@ export default function App() {
       'gracias-cantantes': '#gracias-cantantes',
       'gracias-oradores': '#gracias-oradores',
       privacidad: '#privacidad',
-      'venta-agudos': '#tu-agudo-en-21-dias',
       taller: '#taller-gratis',
     };
-    if (newScreen === 'home') {
-      window.history.pushState(null, '', ' ');
-    } else {
-      window.location.hash = screenToHash[newScreen] || newScreen;
-    }
+    const ruta = newScreen === 'venta-agudos' ? RUTA_VENTA : '/';
+    window.history.pushState(null, '', ruta + window.location.search + (screenToHash[newScreen] ?? ''));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
