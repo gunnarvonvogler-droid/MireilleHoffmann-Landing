@@ -64,6 +64,15 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
       </a>
     );
 
+  const enlaceArticulos = (className: string) =>
+    __HAY_ARTICULOS__ &&
+    currentScreen !== 'venta-agudos' &&
+    currentScreen !== 'apply' && (
+      <a href="/articulos/" className={className}>
+        Artículos
+      </a>
+    );
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -89,6 +98,7 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
         {/* Menú desplegable hasta 1280 px: con el enlace al programa, la fila completa no cabe antes. */}
         <nav className="hidden xl:flex items-center gap-7">
           {enlacePrograma('font-sans text-xs uppercase tracking-widest font-bold text-secondary hover:text-primary transition-colors duration-200 whitespace-nowrap')}
+          {enlaceArticulos('font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200')}
           {currentScreen === 'home' ? (
             <>
               <button
@@ -208,6 +218,7 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
       {isMobileMenuOpen && (
         <div className="xl:hidden absolute top-full left-0 right-0 bg-surface border-b border-outline-variant/20 shadow-lg py-6 px-6 flex flex-col gap-5 animate-in fade-in slide-in-from-top-5 duration-200">
           {enlacePrograma('text-left font-sans text-sm uppercase tracking-widest font-bold text-secondary py-1 border-b border-outline-variant/10')}
+          {enlaceArticulos('text-left font-sans text-sm uppercase tracking-widest font-semibold text-on-surface-variant py-1 border-b border-outline-variant/10')}
           {currentScreen === 'home' ? (
             <>
               <button

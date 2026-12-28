@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "verificar:taller": "node scripts/verificar-taller.mjs"
+    "verificar:taller": "node scripts/verificar-taller.mjs",
+    "publicar": "bash scripts/publicar.sh"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",
@@ -24,6 +25,7 @@
     "@types/node": "^22.14.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
+    "marked": "^18.4.4",
     "playwright": "^1.62.1",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",
