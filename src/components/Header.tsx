@@ -86,7 +86,7 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
         <a
           href="/"
           onClick={handleLogoClick}
-          className="flex items-center gap-2.5 md:gap-3 hover:opacity-90 transition-opacity"
+          className="flex flex-none items-center gap-2.5 md:gap-3 hover:opacity-90 transition-opacity"
         >
           <img src={isotipo} alt="" className="w-8 h-8 md:w-9 md:h-9 flex-none" />
           <span className="font-display text-2xl md:text-3xl font-bold tracking-tight text-primary whitespace-nowrap">
@@ -95,39 +95,40 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
         </a>
 
         {/* Desktop Navigation */}
-        {/* Menú desplegable hasta 1280 px: con el enlace al programa, la fila completa no cabe antes. */}
-        <nav className="hidden xl:flex items-center gap-7">
-          {enlacePrograma('font-sans text-xs uppercase tracking-widest font-bold text-secondary hover:text-primary transition-colors duration-200 whitespace-nowrap')}
-          {enlaceArticulos('font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200')}
+        {/* Menú desplegable hasta 1280 px: con el enlace al programa, la fila completa no cabe antes.
+            Va justa en 1152 px útiles: si se agrega otro enlace, medir que no pise el logo. */}
+        <nav className="hidden xl:flex items-center gap-5 flex-none">
+          {enlacePrograma('font-sans text-xs uppercase tracking-wider font-bold text-secondary hover:text-primary transition-colors duration-200 whitespace-nowrap')}
+          {enlaceArticulos('font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200')}
           {currentScreen === 'home' ? (
             <>
               <button
                 onClick={() => navigateToSection('metodologia')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Metodología
               </button>
               <button
                 onClick={() => navigateToSection('curso')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Curso
               </button>
               <button
                 onClick={() => navigateToSection('precios')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Pricing
               </button>
               <button
                 onClick={() => navigateToSection('politicas')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Políticas
               </button>
               <button
                 onClick={() => setScreen('contact')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Contacto
               </button>
@@ -136,19 +137,19 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
             <>
               <button
                 onClick={() => navigateToSection('filosofia-bio')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Philosophy
               </button>
               <button
                 onClick={() => navigateToSection('metodologia')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Methodology
               </button>
               <button
                 onClick={() => setScreen('contact')}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Contacto
               </button>
@@ -160,7 +161,7 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
                   setScreen('home');
                   setTimeout(() => navigateToSection('precios'), 100);
                 }}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Sesiones
               </button>
@@ -169,18 +170,18 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
                   setScreen('home');
                   setTimeout(() => navigateToSection('filosofia-bio'), 100);
                 }}
-                className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
               >
                 Filosofía
               </button>
               {currentScreen === 'contact' ? (
-                <span className="font-sans text-xs uppercase tracking-widest font-bold text-secondary border-b border-secondary pb-0.5 select-none">
+                <span className="font-sans text-xs uppercase tracking-wider font-bold text-secondary border-b border-secondary pb-0.5 select-none">
                   Contacto
                 </span>
               ) : (
                 <button
                   onClick={() => setScreen('contact')}
-                  className="font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
+                  className="font-sans text-xs uppercase tracking-wider font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200 cursor-pointer"
                 >
                   Contacto
                 </button>
@@ -193,7 +194,7 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
           {currentScreen !== 'venta-agudos' && (
             <button
               onClick={() => setScreen('apply')}
-              className={`font-sans text-xs uppercase tracking-widest font-bold whitespace-nowrap px-6 py-2.5 rounded-xl transition-all duration-300 border ${
+              className={`font-sans text-xs uppercase tracking-wider font-bold whitespace-nowrap px-6 py-2.5 rounded-xl transition-all duration-300 border ${
                 currentScreen === 'apply'
                   ? 'bg-transparent border-secondary text-secondary hover:bg-secondary/10'
                   : 'bg-primary border-primary text-white hover:bg-primary/90 hover:shadow-md'
