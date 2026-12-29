@@ -24,7 +24,7 @@ Puede ser una de estas cosas, o varias a la vez:
 
 Una voz que sube y una voz que se fuerza para subir a veces suenan parecido desde afuera. Desde adentro no se parecen en nada: una te deja con ganas de seguir cantando, y la otra te deja la garganta raspada y el miedo de que la próxima vez sea peor.
 
-## Lo que hace tu cuerpo cuando sueltas el aire - Las 3 fases de la exhalacion
+## Lo que hace tu cuerpo cuando sueltas el aire - Las 3 fases de la exhalación
 
 Cuando sueltas el aire para cantar pasan tres cosas, siempre en el mismo orden:
 
@@ -46,8 +46,8 @@ Aquí te lo muestro con una pajita:
 
 Necesitas una pajita (sorbete, popote o pitillo, como se diga donde vives) y un vaso con agua hasta tres cuartos.
 
-1. **Mete la pajita un centímetro en el agua y sopla.** Busca burbujas parejas, sin salpicarte. La meta es encontrar burbujas más o menos parejas, ¡NO quedarte más tiempo posible !
-1. **Agrega una nota cómoda,** la que te salga sola. Se cortan las burbujas o no?
+1. **Mete la pajita un centímetro en el agua y sopla.** Busca burbujas parejas, sin salpicarte. La meta es encontrar burbujas más o menos parejas, ¡NO quedarte el mayor tiempo posible!
+1. **Agrega una nota cómoda,** la que te salga sola. ¿Se cortan las burbujas o no?
 1. **Empieza con puro soplo, mete el sonido en el medio y termina con puro soplo.** Aire, sonido, aire, sin que cambien las burbujas.
 1. **Cuando te resulte familiar, prueba tres notas:** una grave, una más aguda y otra más aguda todavía. Cada una con su propia exhalación, y relaja entre una y otra.
 
