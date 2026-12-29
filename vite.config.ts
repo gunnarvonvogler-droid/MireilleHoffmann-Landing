@@ -2,10 +2,13 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {leerArticulos} from './scripts/articulos.mjs';
 
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    // El menú enlaza a /articulos/ solo cuando hay algo publicado.
+    define: {__HAY_ARTICULOS__: JSON.stringify(leerArticulos().length > 0)},
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

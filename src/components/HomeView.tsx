@@ -452,6 +452,57 @@ export default function HomeView({ setScreen, onSelectPlan }: HomeViewProps) {
           franja es también la página propia del taller (#taller-gratis). */}
       <TallerSeccion />
 
+      {/* Tu agudo en 21 días: acceso fijo al programa de $37 (Gunnar, 28/12). Antes el único era la
+          promo de Navidad, que se apagó sola el 26/12. Es un enlace real para que Google lo siga. */}
+      <section id="tu-agudo" className="py-20 md:py-32 bg-surface-container-high w-full">
+        <div className="max-w-5xl mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
+          <div className="md:col-span-5">
+            <img
+              src="/programa/muestra-portada.jpg"
+              alt="Portada del programa Tu agudo en 21 días"
+              loading="lazy"
+              className="w-full max-w-[16rem] md:max-w-sm mx-auto rounded-xl border border-surface-variant vocal-shadow bg-white aspect-[612/792] object-cover"
+            />
+          </div>
+          <div className="md:col-span-7 flex flex-col items-start text-left">
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-3">Tu agudo en 21 días</h2>
+            <p className="font-serif italic text-lg text-secondary mb-6">
+              Programa online para cantar agudos sin forzar la garganta
+            </p>
+            <ul className="space-y-4 mb-8">
+              {[
+                'De diez a quince minutos por día, a tu ritmo y con tu propia canción',
+                'Tres correcciones de tu voz: me mandas un audio por WhatsApp y te respondo yo',
+                'Programa en PDF, cuaderno de práctica y audios con mi voz',
+              ].map((texto) => (
+                <li key={texto} className="flex items-start gap-3 font-serif text-base text-on-surface-variant leading-relaxed">
+                  <span className="w-5 h-5 mt-1 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+                    <Check size={12} className="stroke-[3px]" />
+                  </span>
+                  <span>{texto}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mb-8 flex items-baseline flex-wrap gap-x-3 gap-y-1">
+              <span className="font-display text-5xl font-bold text-primary leading-none">US$37</span>
+              <span className="font-serif text-base text-on-surface-variant">pago único · 7 días de garantía</span>
+            </p>
+            <a
+              href="/tu-agudo-en-21-dias/"
+              onClick={(e) => {
+                // Abrir en otra pestaña (Cmd, Ctrl, Mayús) sigue siendo cosa del navegador.
+                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                setScreen('venta-agudos');
+              }}
+              className="w-full sm:w-auto bg-secondary hover:bg-secondary/90 text-white font-sans text-xs uppercase tracking-widest font-bold py-4 px-10 rounded-xl flex items-center justify-center gap-2.5 transition-colors shadow-lg"
+            >
+              Ver el programa <ArrowRight size={14} />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Pricing/Modalities Section */}
       <section id="precios" className="py-20 md:py-32 bg-surface w-full">
         <div className="max-w-7xl mx-auto px-6 md:px-16">

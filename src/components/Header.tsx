@@ -45,6 +45,34 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Acceso directo al programa de $37 (Gunnar, 28/12). Enlace real, para que Google lo siga. No sale
+  // en la propia venta ni en la postulación al programa de $500.
+  const enlacePrograma = (className: string) =>
+    currentScreen !== 'venta-agudos' &&
+    currentScreen !== 'apply' && (
+      <a
+        href="/tu-agudo-en-21-dias/"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          setIsMobileMenuOpen(false);
+          setScreen('venta-agudos');
+        }}
+        className={className}
+      >
+        Tu agudo en 21 días
+      </a>
+    );
+
+  const enlaceArticulos = (className: string) =>
+    __HAY_ARTICULOS__ &&
+    currentScreen !== 'venta-agudos' &&
+    currentScreen !== 'apply' && (
+      <a href="/articulos/" className={className}>
+        Artículos
+      </a>
+    );
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -61,13 +89,16 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
           className="flex items-center gap-2.5 md:gap-3 hover:opacity-90 transition-opacity"
         >
           <img src={isotipo} alt="" className="w-8 h-8 md:w-9 md:h-9 flex-none" />
-          <span className="font-display text-2xl md:text-3xl font-bold tracking-tight text-primary">
+          <span className="font-display text-2xl md:text-3xl font-bold tracking-tight text-primary whitespace-nowrap">
             Mireille Hoffmann
           </span>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-12">
+        {/* Menú desplegable hasta 1280 px: con el enlace al programa, la fila completa no cabe antes. */}
+        <nav className="hidden xl:flex items-center gap-7">
+          {enlacePrograma('font-sans text-xs uppercase tracking-widest font-bold text-secondary hover:text-primary transition-colors duration-200 whitespace-nowrap')}
+          {enlaceArticulos('font-sans text-xs uppercase tracking-widest font-semibold text-on-surface-variant hover:text-secondary transition-colors duration-200')}
           {currentScreen === 'home' ? (
             <>
               <button
@@ -162,7 +193,7 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
           {currentScreen !== 'venta-agudos' && (
             <button
               onClick={() => setScreen('apply')}
-              className={`font-sans text-xs uppercase tracking-widest font-bold px-6 py-2.5 rounded-xl transition-all duration-300 border ${
+              className={`font-sans text-xs uppercase tracking-widest font-bold whitespace-nowrap px-6 py-2.5 rounded-xl transition-all duration-300 border ${
                 currentScreen === 'apply'
                   ? 'bg-transparent border-secondary text-secondary hover:bg-secondary/10'
                   : 'bg-primary border-primary text-white hover:bg-primary/90 hover:shadow-md'
@@ -176,7 +207,7 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
         {/* Mobile Menu Action */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden text-primary focus:outline-none p-1 hover:text-secondary transition-colors"
+          className="xl:hidden text-primary focus:outline-none p-1 hover:text-secondary transition-colors"
           aria-label="Toggle mobile menu"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -185,7 +216,9 @@ export default function Header({ currentScreen, setScreen }: HeaderProps) {
 
       {/* Mobile Menu Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-surface border-b border-outline-variant/20 shadow-lg py-6 px-6 flex flex-col gap-5 animate-in fade-in slide-in-from-top-5 duration-200">
+        <div className="xl:hidden absolute top-full left-0 right-0 bg-surface border-b border-outline-variant/20 shadow-lg py-6 px-6 flex flex-col gap-5 animate-in fade-in slide-in-from-top-5 duration-200">
+          {enlacePrograma('text-left font-sans text-sm uppercase tracking-widest font-bold text-secondary py-1 border-b border-outline-variant/10')}
+          {enlaceArticulos('text-left font-sans text-sm uppercase tracking-widest font-semibold text-on-surface-variant py-1 border-b border-outline-variant/10')}
           {currentScreen === 'home' ? (
             <>
               <button
