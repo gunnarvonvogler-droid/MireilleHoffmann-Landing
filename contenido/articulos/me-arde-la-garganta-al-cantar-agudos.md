@@ -3,8 +3,8 @@ titulo: Me arde la garganta al cantar agudos: por qué pasa y qué hacer
 descripcion: Si te arde la garganta al subir, casi siempre estás forzando sin darte cuenta. Aprende a reconocerlo y prueba hoy un ejercicio con una pajita y un vaso de agua.
 tema: Agudos
 fecha: 2026-12-29
-imagen: /portada/mimi-cantando.jpg
-imagenAlt: Mireille Hoffmann cantando en vivo
+imagen: /fotos-articulos/cantante-en-estudio.jpg
+imagenAlt: Cantante frente a un micrófono de estudio, con un pianista al fondo
 validado: si
 ---
 
