@@ -104,6 +104,13 @@ export function PaginaArticulo({ articulo: a }: { articulo: Articulo }) {
           <p className="font-serif text-lg text-white/85 leading-relaxed mb-8">
             En <strong className="text-white">Tu agudo en 21 días</strong> practicas de diez a quince minutos por día y tres veces me mandas un audio por WhatsApp. Lo escucho yo y te digo qué corregir. Cuesta US$37, con 7 días de garantía.
           </p>
+          {/* Textual de Superprof (vault: "Testimonios - Superprof"). Es de sus talleres, no del programa: la firma lo dice (Gunnar, 29/12). */}
+          <figure className="border-l-2 border-secondary pl-5 md:pl-6 mb-8">
+            <blockquote className="font-serif text-base md:text-lg italic text-white/85 leading-relaxed">
+              «Desde el inicio sus ejercicios y explicaciones fueron didácticos, se entendían super bien y me ayudaron a mejorar muchísimo con el canto. Es súper paciente y siempre está de buen humor.»
+            </blockquote>
+            <figcaption className="font-sans text-sm font-semibold text-white mt-3">Andrea, alumna de sus talleres</figcaption>
+          </figure>
           <div className="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-5">
             <a href="/tu-agudo-en-21-dias/" className="bg-secondary text-white font-sans text-xs uppercase tracking-widest font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-2.5">
               Ver el programa <ArrowRight size={14} />
