@@ -6,38 +6,41 @@
  *
  * - Se recuerda 7 días en este navegador, para quien vuelve más tarde. Si entra por otro
  *   anuncio, manda el último.
+ * - Los correos de la secuencia llegan con `utm_source=correo` y salen como `correo|dia-7` (30/12).
  * - Reglas de Hotmart para `sck`: 30 caracteres como máximo y sin guion bajo.
  * - Nada de esto puede impedir una compra: si algo falla, el enlace sale sin marca.
  */
 
 const CLAVE = 'origenAnuncio';
 const VENTANA_MS = 7 * 24 * 60 * 60 * 1000;
-const PREFIJO = 'meta|';
 const MAX_SCK = 30;
 
 // Respaldo si el navegador no deja guardar: sirve mientras la página siga abierta.
 let enMemoria: string | null = null;
 
-function limpiar(valor: unknown): string {
+// `valor` se guarda entero, con su fuente. Lo guardado antes del 30/12 venía sin ella y era de Meta.
+const conFuente = (valor: string) => (/^(meta|correo)\|/.test(valor) ? valor : `meta|${valor}`);
+
+function limpiar(valor: unknown, largo: number): string {
   if (typeof valor !== 'string') return '';
   return valor
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9-]+/g, '-')
     .replace(/^-+/, '')
-    .slice(0, MAX_SCK - PREFIJO.length)
+    .slice(0, largo)
     .replace(/-+$/, '');
 }
 
 /** Lee la marca de la dirección y la guarda. Se llama una vez, antes de dibujar la página. */
 export function registrarOrigen(): void {
   const params = new URLSearchParams(window.location.search);
-  // Un enlace marcado de otro origen (un correo, por ejemplo) no se anota como Meta.
-  const fuente = params.get('utm_source');
-  if (fuente && fuente.toLowerCase() !== 'meta') return;
+  const fuente = (params.get('utm_source') || 'meta').toLowerCase();
+  if (fuente !== 'meta' && fuente !== 'correo') return;
 
-  const valor = limpiar(params.get('utm_content'));
-  if (!valor) return;
+  const contenido = limpiar(params.get('utm_content'), MAX_SCK - fuente.length - 1);
+  if (!contenido) return;
+  const valor = `${fuente}|${contenido}`;
 
   enMemoria = valor;
   try {
@@ -52,7 +55,7 @@ function origenVigente(): string {
   try {
     const { valor, cuando } = JSON.parse(localStorage.getItem(CLAVE) || '{}');
     if (typeof cuando !== 'number' || Math.abs(Date.now() - cuando) > VENTANA_MS) return '';
-    return limpiar(valor);
+    return typeof valor === 'string' && valor ? conFuente(valor).slice(0, MAX_SCK) : '';
   } catch {
     return '';
   }
@@ -62,5 +65,5 @@ function origenVigente(): string {
 export function conOrigen(url: string): string {
   const valor = origenVigente();
   if (!valor) return url;
-  return `${url}${url.includes('?') ? '&' : '?'}sck=${encodeURIComponent(PREFIJO + valor)}`;
+  return `${url}${url.includes('?') ? '&' : '?'}sck=${encodeURIComponent(valor)}`;
 }

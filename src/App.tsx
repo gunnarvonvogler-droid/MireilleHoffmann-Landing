@@ -17,7 +17,10 @@ const hashToScreen: Record<string, ScreenType> = {
   '#contact': 'contact',
   '#guia-cantantes': 'optin-cantantes',
   '#guia-oradores': 'optin-oradores',
+  // El mensaje automático de «comenta AGUDOS» lleva aquí (30/12).
+  '#checklist': 'optin-checklist',
   '#gracias-cantantes': 'gracias-cantantes',
+  '#gracias-checklist': 'gracias-checklist',
   '#gracias-oradores': 'gracias-oradores',
   '#privacidad': 'privacidad',
   '#tu-agudo-en-21-dias': 'venta-agudos',
@@ -81,7 +84,9 @@ export default function App({ inicial }: { inicial?: ScreenType }) {
       contact: '#contact',
       'optin-cantantes': '#guia-cantantes',
       'optin-oradores': '#guia-oradores',
+      'optin-checklist': '#checklist',
       'gracias-cantantes': '#gracias-cantantes',
+      'gracias-checklist': '#gracias-checklist',
       'gracias-oradores': '#gracias-oradores',
       privacidad: '#privacidad',
       taller: '#taller-gratis',
@@ -143,6 +148,12 @@ export default function App({ inicial }: { inicial?: ScreenType }) {
             )}
             {screen === 'optin-oradores' && (
               <OptInView audience="oradores" setScreen={handleScreenChange} />
+            )}
+            {screen === 'optin-checklist' && (
+              <OptInView audience="checklist" setScreen={handleScreenChange} />
+            )}
+            {screen === 'gracias-checklist' && (
+              <ThankYouOptInView audience="checklist" />
             )}
             {screen === 'gracias-cantantes' && (
               <ThankYouOptInView audience="cantantes" />

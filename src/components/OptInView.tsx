@@ -18,6 +18,8 @@ interface AudienceCopy {
   steps: string[];
   ctaLabel: string;
   thanksScreen: ScreenType;
+  tipo?: string;
+  legal?: { acepta: string; baja: string };
 }
 
 const COPY: Record<Audience, AudienceCopy> = {
@@ -49,6 +51,20 @@ const COPY: Record<Audience, AudienceCopy> = {
     steps: ['Sostener la frase entera', 'De la barriga a la cabeza', 'Las vocales que cortan el ruido'],
     ctaLabel: 'Quiero mi programa gratis',
     thanksScreen: 'gracias-oradores',
+  },
+  // 2026-12-30: puerta de «comenta AGUDOS». Antes el mensaje mandaba el PDF directo y nadie dejaba
+  // su correo. Va en tuteo, como el mensaje que trae aquí.
+  checklist: {
+    eyebrow: 'Para cantantes',
+    headline: 'Tu checklist de agudos sanos',
+    subheadline:
+      'Diez puntos para saber qué le falta a tu agudo. Déjame tu correo: hoy recibes la checklist y, desde mañana, un ejercicio por día durante 7 días.',
+    leadMagnetTitle: 'Checklist de agudos sanos',
+    tipo: 'Gratis, con mi guía de 7 días',
+    steps: ['Hoy: la checklist, en PDF', 'Desde mañana: un ejercicio por día', '7 días, de 10 a 15 minutos'],
+    ctaLabel: 'Quiero mi checklist',
+    thanksScreen: 'gracias-checklist',
+    legal: { acepta: 'Al enviar aceptas nuestra', baja: 'Puedes darte de baja cuando quieras.' },
   },
 };
 
@@ -153,7 +169,7 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
               <h2 className="font-display text-xl font-bold mb-1 text-white leading-tight">
                 {copy.leadMagnetTitle}
               </h2>
-              <p className="font-serif italic text-sm text-secondary mb-4">Guía gratuita</p>
+              <p className="font-serif italic text-sm text-secondary mb-4">{copy.tipo ?? 'Guía gratuita'}</p>
               <ul className="space-y-3 text-sm font-serif text-primary-fixed-dim">
                 {copy.steps.map((step, i) => (
                   <li key={step} className="flex gap-3 items-start">
@@ -234,11 +250,11 @@ export default function OptInView({ audience, setScreen }: OptInViewProps) {
             </button>
 
             <p className="font-serif text-xs text-on-surface-variant leading-relaxed text-center">
-              Al enviar aceptás nuestra{' '}
+              {copy.legal?.acepta ?? 'Al enviar aceptás nuestra'}{' '}
               <a href="#privacidad" className="underline underline-offset-2 hover:text-secondary transition-colors">
                 política de privacidad
               </a>
-              . Podés darte de baja cuando quieras.
+              . {copy.legal?.baja ?? 'Podés darte de baja cuando quieras.'}
             </p>
           </form>
         </motion.div>
