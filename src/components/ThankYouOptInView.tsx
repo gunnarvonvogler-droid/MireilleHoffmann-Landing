@@ -30,10 +30,15 @@ const COPY: Record<Audience, AudienceCopy> = {
     pdfFile: '/lead-magnets/Volumen-y-Matices-00-Empezar-aca.pdf',
     pdfLabel: 'Empezá acá — tu guía de 7 días',
   },
+  checklist: {
+    pdfFile: '/lead-magnets/Checklist-Agudos-Sanos.pdf',
+    pdfLabel: 'Checklist de agudos sanos',
+  },
 };
 
 export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) {
   const copy = COPY[audience];
+  const esChecklist = audience === 'checklist';
   // Se lee ya en el primer render (inicializador perezoso) para que no haya un parpadeo
   // entre el formulario y el boton de un clic. Los dos helpers atrapan cualquier fallo
   // de `localStorage`, asi que esto no puede tumbar la pagina.
@@ -66,8 +71,10 @@ export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) 
           </h1>
 
           <p className="font-serif text-on-surface-variant text-base leading-relaxed mb-8 max-w-md">
-            Tu guía <strong className="text-primary font-bold">"{copy.pdfLabel}"</strong> ya está lista. Descárgala ahora mismo{' '}
-            — y te la mando también por correo, con los videos de cada ejercicio, para que no se te pierda.
+            {esChecklist ? 'Tu' : 'Tu guía'} <strong className="text-primary font-bold">"{copy.pdfLabel}"</strong> ya está lista. Descárgala ahora mismo{' '}
+            {esChecklist
+              ? 'y marca los puntos que ya tienes. Te la mando también por correo, para que no se te pierda.'
+              : '— y te la mando también por correo, con los videos de cada ejercicio, para que no se te pierda.'}
           </p>
 
           <a
@@ -76,14 +83,20 @@ export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) 
             className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-sans text-xs uppercase tracking-widest font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-md mb-6"
           >
             <Download size={14} />
-            <span>Descargar mi guía en PDF</span>
+            <span>{esChecklist ? 'Descargar mi checklist en PDF' : 'Descargar mi guía en PDF'}</span>
           </a>
 
           {/* Announcement only — no download button, delivered day by day over email.
               2026-08-30: audience-aware. Antes anunciaba a TODO EL MUNDO la guia de
               Fundamentos, que es la de cantantes — un orador leia el nombre de un programa
               que no iba a recibir, porque su nurture (Fase 4b) entrega Volumen y Matices. */}
-          {audience === 'cantantes' ? (
+          {esChecklist ? (
+            <p className="font-serif text-sm text-on-surface-variant leading-relaxed max-w-md">
+              Y desde mañana te acompaño con mi{' '}
+              <strong className="text-primary font-semibold">guía de 7 días</strong>: un ejercicio por día, de 10 a 15
+              minutos, directo a tu correo. Si no lo ves, revisa la carpeta de correo no deseado.
+            </p>
+          ) : audience === 'cantantes' ? (
             <p className="font-serif text-sm text-on-surface-variant leading-relaxed max-w-md">
               Y a partir de mañana te acompaño con mi{' '}
               <strong className="text-primary font-semibold">Guía completa de 7 días: Fundamentos de la Técnica Vocal</strong>{' '}
@@ -101,7 +114,7 @@ export default function ThankYouOptInView({ audience }: ThankYouOptInViewProps) 
 
           {/* 2026-09-14: oferta del programa de $37, solo para cantantes (el producto es de agudos).
               Es el momento de mayor interés: la persona acaba de pedir la guía gratis. */}
-          {audience === 'cantantes' && (
+          {audience !== 'oradores' && (
             <div className="w-full border-t border-outline-variant/20 mt-10 pt-8 flex flex-col items-center">
               <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-3">
                 Cuando quieras ir más lejos

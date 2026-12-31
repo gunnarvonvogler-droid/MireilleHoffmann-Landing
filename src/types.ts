@@ -4,13 +4,15 @@ export type ScreenType =
   | 'contact'
   | 'optin-cantantes'
   | 'optin-oradores'
+  | 'optin-checklist'
   | 'gracias-cantantes'
   | 'gracias-oradores'
+  | 'gracias-checklist'
   | 'privacidad'
   | 'venta-agudos'
   | 'taller';
 
-export type Audience = 'cantantes' | 'oradores';
+export type Audience = 'cantantes' | 'oradores' | 'checklist';
 
 export interface FormState {
   name: string;
